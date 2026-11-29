@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "id": "nobel-physics-sample",
+    "title": "Нобелевские лауреаты по физике (демо-набор)",
+    "description": "Минимальный валидный набор из 6 карт для проверки схемы и unit-тестов движка.",
+    "version": "0.1.0",
+    "language": "ru"
+  },
+  "cards": [
+    {
+      "id": "person_einstein",
+      "title": "Альберт Эйнштейн",
+      "subtitle": "Премия 1921",
+      "type": "person",
+      "basePoints": 2,
+      "rarity": "common",
+      "description": "Физик-теоретик, один из основателей современной теоретической физики.",
+      "attributes": {
+        "year": 1921,
+        "countries": [
+          "Германия",
+          "Швейцария",
+          "США"
+        ],
+        "fields": [
+          "Квантовая физика",
+          "Теория относительности"
+        ]
+      }
+    },
+    {
+      "id": "person_planck",
+      "title": "Макс Планк",
+      "subtitle": "Премия 1918",
+      "type": "person",
+      "basePoints": 3,
+      "rarity": "common",
+      "description": "Немецкий физик-теоретик, основоположник квантовой физики.",
+      "attributes": {
+        "year": 1918,
+        "countries": [
+          "Германия"
+        ],
+        "fields": [
+          "Квантовая физика",
+          "Термодинамика"
+        ]
+      }
+    },
+    {
+      "id": "person_bohr",
+      "title": "Нильс Бор",
+      "subtitle": "Премия 1922",
+      "type": "person",
+      "basePoints": 3,
+      "rarity": "common",
+      "description": "Датский физик-теоретик, создатель первой квантовой теории атома.",
+      "attributes": {
+        "year": 1922,
+        "countries": [
+          "Дания"
+        ],
+        "fields": [
+          "Квантовая физика",
+          "Атомная физика"
+        ]
+      }
+    },
+    {
+      "id": "discovery_photoelectric",
+      "title": "Фотоэлектрический эффект",
+      "subtitle": "1905 / Премия 1921",
+      "type": "discovery",
+      "basePoints": 4,
+      "rarity": "uncommon",
+      "description": "Явление испускания электронов веществом под действием электромагнитного излучения.",
+      "attributes": {
+        "year": 1921,
+        "countries": [],
+        "fields": [
+          "Квантовая физика",
+          "Оптика"
+        ]
+      }
+    },
+    {
+      "id": "discovery_quantum_hypothesis",
+      "title": "Гипотеза квантов энергии",
+      "subtitle": "1900 / Премия 1918",
+      "type": "discovery",
+      "basePoints": 5,
+      "rarity": "uncommon",
+      "description": "Идея о том, что энергия излучается и поглощается дискретными порциями — квантами.",
+      "attributes": {
+        "year": 1918,
+        "countries": [],
+        "fields": [
+          "Квантовая физика",
+          "Термодинамика"
+        ]
+      }
+    },
+    {
+      "id": "bridge_solvay",
+      "title": "Сольвеевский конгресс",
+      "subtitle": "Брюссель, 1927",
+      "type": "bridge",
+      "basePoints": 6,
+      "rarity": "uncommon",
+      "description": "Легендарная серия международных научных конференций, определившая судьбу квантовой механики.",
+      "attributes": {
+        "year": 1927,
+        "countries": [
+          "Бельгия"
+        ],
+        "fields": [
+          "Квантовая физика"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "person_einstein",
+      "target": "discovery_photoelectric",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Альберт Эйнштейн получил Нобелевскую премию 1921 года за объяснение закона фотоэлектрического эффекта."
+    },
+    {
+      "source": "person_planck",
+      "target": "discovery_quantum_hypothesis",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Макс Планк в 1900 году ввёл понятие кванта энергии для объяснения спектра излучения абсолютно чёрного тела."
+    },
+    {
+      "source": "person_planck",
+      "target": "person_einstein",
+      "type": "influence",
+      "weight": 2.0,
+      "fact": "Эйнштейн развил гипотезу квантов Планка, предположив, что свет сам состоит из дискретных квантов (фотонов)."
+    },
+    {
+      "source": "person_einstein",
+      "target": "bridge_solvay",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "На Пятом Сольвеевском конгрессе (1927) Эйнштейн вступил в знаменитые дебаты о полноте квантовой механики."
+    },
+    {
+      "source": "person_bohr",
+      "target": "bridge_solvay",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Нильс Бор отстаивал копенгагенскую интерпретацию квантовой механики на Пятом Сольвеевском конгрессе 1927 года."
+    },
+    {
+      "source": "person_einstein",
+      "target": "person_bohr",
+      "type": "influence",
+      "weight": 2.0,
+      "fact": "Многолетние споры Бора и Эйнштейна («Бог не играет в кости») помогли сформулировать основы квантовой теории."
+    },
+    {
+      "source": "person_planck",
+      "target": "bridge_solvay",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Макс Планк был одним из ключевых участников первых Сольвеевских конгрессов в Брюсселе."
+    }
+  ]
+}

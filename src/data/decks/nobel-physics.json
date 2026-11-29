@@ -1,0 +1,1849 @@
+{
+  "meta": {
+    "id": "nobel-physics",
+    "title": "Нобелевские лауреаты по физике",
+    "description": "Тематическая колода из 60 карт: 30 лауреатов, 17 открытий и 13 научных центров-мостов.",
+    "version": "1.0.0",
+    "language": "ru"
+  },
+  "cards": [
+    {
+      "id": "person_roentgen",
+      "title": "Вильгельм Конрад Рентген",
+      "subtitle": "Премия 1901",
+      "type": "person",
+      "basePoints": 2,
+      "rarity": "common",
+      "description": "Немецкий физик, первый в истории лауреат Нобелевской премии по физике.",
+      "attributes": {
+        "year": 1901,
+        "countries": [
+          "Германия"
+        ],
+        "fields": [
+          "Оптика и излучение"
+        ]
+      }
+    },
+    {
+      "id": "person_lorentz",
+      "title": "Хендрик Антон Лоренц",
+      "subtitle": "Премия 1902",
+      "type": "person",
+      "basePoints": 4,
+      "rarity": "uncommon",
+      "description": "Нидерландский физик-теоретик, один из основателей электронной теории и классической электродинамики.",
+      "attributes": {
+        "year": 1902,
+        "countries": [
+          "Нидерланды"
+        ],
+        "fields": [
+          "Электродинамика",
+          "Теория относительности"
+        ]
+      }
+    },
+    {
+      "id": "person_becquerel",
+      "title": "Анри Беккерель",
+      "subtitle": "Премия 1903",
+      "type": "person",
+      "basePoints": 3,
+      "rarity": "common",
+      "description": "Французский физик, первооткрыватель естественной радиоактивности.",
+      "attributes": {
+        "year": 1903,
+        "countries": [
+          "Франция"
+        ],
+        "fields": [
+          "Ядерная физика"
+        ]
+      }
+    },
+    {
+      "id": "person_curie_m",
+      "title": "Мария Склодовская-Кюри",
+      "subtitle": "Премия 1903",
+      "type": "person",
+      "basePoints": 1,
+      "rarity": "common",
+      "description": "Французский и польский физик и химик, первая женщина — лауреат Нобелевской премии.",
+      "attributes": {
+        "year": 1903,
+        "countries": [
+          "Франция",
+          "Польша"
+        ],
+        "fields": [
+          "Ядерная физика"
+        ]
+      }
+    },
+    {
+      "id": "person_curie_p",
+      "title": "Пьер Кюри",
+      "subtitle": "Премия 1903",
+      "type": "person",
+      "basePoints": 3,
+      "rarity": "common",
+      "description": "Французский физик, исследователь магнетизма, пьезоэлектричества и радиоактивности.",
+      "attributes": {
+        "year": 1903,
+        "countries": [
+          "Франция"
+        ],
+        "fields": [
+          "Ядерная физика",
+          "Магнетизм"
+        ]
+      }
+    },
+    {
+      "id": "person_thomson",
+      "title": "Джозеф Джон Томсон",
+      "subtitle": "Премия 1906",
+      "type": "person",
+      "basePoints": 3,
+      "rarity": "common",
+      "description": "Британский физик, открывший первую элементарную частицу — электрон.",
+      "attributes": {
+        "year": 1906,
+        "countries": [
+          "Великобритания"
+        ],
+        "fields": [
+          "Атомная физика"
+        ]
+      }
+    },
+    {
+      "id": "person_michelson",
+      "title": "Альберт Майкельсон",
+      "subtitle": "Премия 1907",
+      "type": "person",
+      "basePoints": 4,
+      "rarity": "uncommon",
+      "description": "Американский физик, мастер прецизионных оптических измерений скорости света.",
+      "attributes": {
+        "year": 1907,
+        "countries": [
+          "США"
+        ],
+        "fields": [
+          "Оптика и излучение",
+          "Теория относительности"
+        ]
+      }
+    },
+    {
+      "id": "person_onnes",
+      "title": "Хейке Камерлинг-Оннес",
+      "subtitle": "Премия 1913",
+      "type": "person",
+      "basePoints": 5,
+      "rarity": "uncommon",
+      "description": "Нидерландский физик, основатель физики низких температур, впервые сжиживший гелий.",
+      "attributes": {
+        "year": 1913,
+        "countries": [
+          "Нидерланды"
+        ],
+        "fields": [
+          "Физика конденсированного состояния"
+        ]
+      }
+    },
+    {
+      "id": "person_laue",
+      "title": "Макс фон Лауэ",
+      "subtitle": "Премия 1914",
+      "type": "person",
+      "basePoints": 5,
+      "rarity": "uncommon",
+      "description": "Немецкий физик, доказавший волновую природу рентгеновских лучей с помощью кристаллов.",
+      "attributes": {
+        "year": 1914,
+        "countries": [
+          "Германия"
+        ],
+        "fields": [
+          "Оптика и излучение",
+          "Физика конденсированного состояния"
+        ]
+      }
+    },
+    {
+      "id": "person_planck",
+      "title": "Макс Планк",
+      "subtitle": "Премия 1918",
+      "type": "person",
+      "basePoints": 2,
+      "rarity": "common",
+      "description": "Немецкий физик-теоретик, основоположник квантовой теории.",
+      "attributes": {
+        "year": 1918,
+        "countries": [
+          "Германия"
+        ],
+        "fields": [
+          "Квантовая механика",
+          "Термодинамика"
+        ]
+      }
+    },
+    {
+      "id": "person_einstein",
+      "title": "Альберт Эйнштейн",
+      "subtitle": "Премия 1921",
+      "type": "person",
+      "basePoints": 1,
+      "rarity": "common",
+      "description": "Физик-теоретик, один из основателей современной теоретической физики.",
+      "attributes": {
+        "year": 1921,
+        "countries": [
+          "Германия",
+          "Швейцария",
+          "США"
+        ],
+        "fields": [
+          "Квантовая механика",
+          "Теория относительности"
+        ]
+      }
+    },
+    {
+      "id": "person_bohr",
+      "title": "Нильс Бор",
+      "subtitle": "Премия 1922",
+      "type": "person",
+      "basePoints": 2,
+      "rarity": "common",
+      "description": "Датский физик-теоретик, создатель первой квантовой модели атома.",
+      "attributes": {
+        "year": 1922,
+        "countries": [
+          "Дания"
+        ],
+        "fields": [
+          "Квантовая механика",
+          "Атомная физика"
+        ]
+      }
+    },
+    {
+      "id": "person_de_broglie",
+      "title": "Луи де Бройль",
+      "subtitle": "Премия 1929",
+      "type": "person",
+      "basePoints": 4,
+      "rarity": "uncommon",
+      "description": "Французский физик-теоретик, предсказавший волновые свойства материи.",
+      "attributes": {
+        "year": 1929,
+        "countries": [
+          "Франция"
+        ],
+        "fields": [
+          "Квантовая механика"
+        ]
+      }
+    },
+    {
+      "id": "person_heisenberg",
+      "title": "Вернер Гейзенберг",
+      "subtitle": "Премия 1932",
+      "type": "person",
+      "basePoints": 2,
+      "rarity": "common",
+      "description": "Немецкий физик-теоретик, один из создателей квантовой механики.",
+      "attributes": {
+        "year": 1932,
+        "countries": [
+          "Германия"
+        ],
+        "fields": [
+          "Квантовая механика"
+        ]
+      }
+    },
+    {
+      "id": "person_schrodinger",
+      "title": "Эрвин Шрёдингер",
+      "subtitle": "Премия 1933",
+      "type": "person",
+      "basePoints": 2,
+      "rarity": "common",
+      "description": "Австрийский физик-теоретик, автор фундаментального волнового уравнения квантовой механики.",
+      "attributes": {
+        "year": 1933,
+        "countries": [
+          "Австрия"
+        ],
+        "fields": [
+          "Квантовая механика"
+        ]
+      }
+    },
+    {
+      "id": "person_dirac",
+      "title": "Пол Дирак",
+      "subtitle": "Премия 1933",
+      "type": "person",
+      "basePoints": 3,
+      "rarity": "common",
+      "description": "Британский физик-теоретик, предсказавший существование антиматерии.",
+      "attributes": {
+        "year": 1933,
+        "countries": [
+          "Великобритания"
+        ],
+        "fields": [
+          "Квантовая механика",
+          "Физика частиц"
+        ]
+      }
+    },
+    {
+      "id": "person_chadwick",
+      "title": "Джеймс Чедвик",
+      "subtitle": "Премия 1935",
+      "type": "person",
+      "basePoints": 4,
+      "rarity": "uncommon",
+      "description": "Британский физик-экспериментатор, открывший нейтральную частицу в атомном ядре.",
+      "attributes": {
+        "year": 1935,
+        "countries": [
+          "Великобритания"
+        ],
+        "fields": [
+          "Ядерная физика"
+        ]
+      }
+    },
+    {
+      "id": "person_fermi",
+      "title": "Энрико Ферми",
+      "subtitle": "Премия 1938",
+      "type": "person",
+      "basePoints": 2,
+      "rarity": "common",
+      "description": "Итальянский и американский физик, выдающийся теоретик и экспериментатор ядерной эры.",
+      "attributes": {
+        "year": 1938,
+        "countries": [
+          "Италия",
+          "США"
+        ],
+        "fields": [
+          "Ядерная физика",
+          "Физика частиц"
+        ]
+      }
+    },
+    {
+      "id": "person_pauli",
+      "title": "Вольфганг Паули",
+      "subtitle": "Премия 1945",
+      "type": "person",
+      "basePoints": 3,
+      "rarity": "common",
+      "description": "Австрийско-швейцарский физик-теоретик, сформулировавший принцип запрета.",
+      "attributes": {
+        "year": 1945,
+        "countries": [
+          "Австрия",
+          "Швейцария"
+        ],
+        "fields": [
+          "Квантовая механика",
+          "Физика частиц"
+        ]
+      }
+    },
+    {
+      "id": "person_born",
+      "title": "Макс Борн",
+      "subtitle": "Премия 1954",
+      "type": "person",
+      "basePoints": 4,
+      "rarity": "uncommon",
+      "description": "Немецкий и британский физик-теоретик, один из создателей математического аппарата квантовой механики.",
+      "attributes": {
+        "year": 1954,
+        "countries": [
+          "Германия",
+          "Великобритания"
+        ],
+        "fields": [
+          "Квантовая механика"
+        ]
+      }
+    },
+    {
+      "id": "person_bardeen",
+      "title": "Джон Бардин",
+      "subtitle": "Премии 1956 и 1972",
+      "type": "person",
+      "basePoints": 3,
+      "rarity": "common",
+      "description": "Единственный в истории дважды лауреат Нобелевской премии по физике.",
+      "attributes": {
+        "year": 1956,
+        "countries": [
+          "США"
+        ],
+        "fields": [
+          "Физика конденсированного состояния",
+          "Электроника"
+        ]
+      }
+    },
+    {
+      "id": "person_landau",
+      "title": "Лев Ландау",
+      "subtitle": "Премия 1962",
+      "type": "person",
+      "basePoints": 2,
+      "rarity": "common",
+      "description": "Советский физик-теоретик, основатель знаменитой школы и автор многотомного курса теорфизики.",
+      "attributes": {
+        "year": 1962,
+        "countries": [
+          "СССР"
+        ],
+        "fields": [
+          "Физика конденсированного состояния",
+          "Квантовая механика"
+        ]
+      }
+    },
+    {
+      "id": "person_feynman",
+      "title": "Ричард Фейнман",
+      "subtitle": "Премия 1965",
+      "type": "person",
+      "basePoints": 1,
+      "rarity": "common",
+      "description": "Американский физик-теоретик, один из создателей квантовой электродинамики и популяризатор науки.",
+      "attributes": {
+        "year": 1965,
+        "countries": [
+          "США"
+        ],
+        "fields": [
+          "Квантовая механика",
+          "Физика частиц"
+        ]
+      }
+    },
+    {
+      "id": "person_kapitsa",
+      "title": "Пётр Капица",
+      "subtitle": "Премия 1978",
+      "type": "person",
+      "basePoints": 3,
+      "rarity": "common",
+      "description": "Советский физик-экспериментатор, пионер физики низких температур и сильных магнитных полей.",
+      "attributes": {
+        "year": 1978,
+        "countries": [
+          "СССР"
+        ],
+        "fields": [
+          "Физика конденсированного состояния"
+        ]
+      }
+    },
+    {
+      "id": "person_penzias",
+      "title": "Арно Пензиас",
+      "subtitle": "Премия 1978",
+      "type": "person",
+      "basePoints": 6,
+      "rarity": "uncommon",
+      "description": "Американский радиоастроном, зафиксировавший космический микроволновый фон.",
+      "attributes": {
+        "year": 1978,
+        "countries": [
+          "США"
+        ],
+        "fields": [
+          "Астрофизика и космология"
+        ]
+      }
+    },
+    {
+      "id": "person_ginzburg",
+      "title": "Виталий Гинзбург",
+      "subtitle": "Премия 2003",
+      "type": "person",
+      "basePoints": 4,
+      "rarity": "uncommon",
+      "description": "Советский и российский физик-теоретик, специалист по сверхпроводимости и астрофизике.",
+      "attributes": {
+        "year": 2003,
+        "countries": [
+          "СССР",
+          "Россия"
+        ],
+        "fields": [
+          "Физика конденсированного состояния",
+          "Астрофизика и космология"
+        ]
+      }
+    },
+    {
+      "id": "person_higgs",
+      "title": "Питер Хиггс",
+      "subtitle": "Премия 2013",
+      "type": "person",
+      "basePoints": 2,
+      "rarity": "common",
+      "description": "Британский физик-теоретик, предсказавший механизм обретения массы элементарными частицами.",
+      "attributes": {
+        "year": 2013,
+        "countries": [
+          "Великобритания"
+        ],
+        "fields": [
+          "Физика частиц"
+        ]
+      }
+    },
+    {
+      "id": "person_thorne",
+      "title": "Кип Торн",
+      "subtitle": "Премия 2017",
+      "type": "person",
+      "basePoints": 3,
+      "rarity": "common",
+      "description": "Американский физик-теоретик, один из ведущих специалистов по гравитации и чёрным дырам.",
+      "attributes": {
+        "year": 2017,
+        "countries": [
+          "США"
+        ],
+        "fields": [
+          "Теория относительности",
+          "Астрофизика и космология"
+        ]
+      }
+    },
+    {
+      "id": "person_penrose",
+      "title": "Роджер Пенроуз",
+      "subtitle": "Премия 2020",
+      "type": "person",
+      "basePoints": 3,
+      "rarity": "common",
+      "description": "Британский физик и математик, доказавший неизбежность сингулярностей в общей теории относительности.",
+      "attributes": {
+        "year": 2020,
+        "countries": [
+          "Великобритания"
+        ],
+        "fields": [
+          "Теория относительности",
+          "Астрофизика и космология"
+        ]
+      }
+    },
+    {
+      "id": "person_basov",
+      "title": "Николай Басов",
+      "subtitle": "Премия 1964",
+      "type": "person",
+      "basePoints": 5,
+      "rarity": "uncommon",
+      "description": "Советский физик, один из основоположников квантовой электроники.",
+      "attributes": {
+        "year": 1964,
+        "countries": [
+          "СССР"
+        ],
+        "fields": [
+          "Оптика и излучение",
+          "Квантовая механика"
+        ]
+      }
+    },
+    {
+      "id": "disc_xray",
+      "title": "Рентгеновские лучи",
+      "subtitle": "Открытие 1895",
+      "type": "discovery",
+      "basePoints": 3,
+      "rarity": "common",
+      "description": "Коротковолновое электромагнитное излучение, способное проникать сквозь непрозрачные тела.",
+      "attributes": {
+        "year": 1901,
+        "countries": [],
+        "fields": [
+          "Оптика и излучение"
+        ]
+      }
+    },
+    {
+      "id": "disc_radioactivity",
+      "title": "Естественная радиоактивность",
+      "subtitle": "Открытие 1896",
+      "type": "discovery",
+      "basePoints": 3,
+      "rarity": "common",
+      "description": "Самопроизвольный распад нестабильных атомных ядер с испусканием ионизирующего излучения.",
+      "attributes": {
+        "year": 1903,
+        "countries": [],
+        "fields": [
+          "Ядерная физика"
+        ]
+      }
+    },
+    {
+      "id": "disc_electron",
+      "title": "Открытие электрона",
+      "subtitle": "Открытие 1897",
+      "type": "discovery",
+      "basePoints": 4,
+      "rarity": "uncommon",
+      "description": "Экспериментальное обнаружение первой субатомной частицы с отрицательным зарядом.",
+      "attributes": {
+        "year": 1906,
+        "countries": [],
+        "fields": [
+          "Атомная физика",
+          "Физика частиц"
+        ]
+      }
+    },
+    {
+      "id": "disc_quantum_hypothesis",
+      "title": "Гипотеза квантов энергии",
+      "subtitle": "1900 / Премия 1918",
+      "type": "discovery",
+      "basePoints": 4,
+      "rarity": "uncommon",
+      "description": "Концепция дискретного излучения и поглощения энергии порциями, пропорциональными частоте.",
+      "attributes": {
+        "year": 1918,
+        "countries": [],
+        "fields": [
+          "Квантовая механика",
+          "Термодинамика"
+        ]
+      }
+    },
+    {
+      "id": "disc_photoelectric",
+      "title": "Фотоэлектрический эффект",
+      "subtitle": "1905 / Премия 1921",
+      "type": "discovery",
+      "basePoints": 4,
+      "rarity": "uncommon",
+      "description": "Явление выбивания электронов из вещества под действием электромагнитного излучения.",
+      "attributes": {
+        "year": 1921,
+        "countries": [],
+        "fields": [
+          "Квантовая механика",
+          "Оптика и излучение"
+        ]
+      }
+    },
+    {
+      "id": "disc_relativity",
+      "title": "Теория относительности",
+      "subtitle": "СТО 1905 / ОТО 1915",
+      "type": "discovery",
+      "basePoints": 2,
+      "rarity": "common",
+      "description": "Фундаментальная физическая теория пространства, времени и гравитации.",
+      "attributes": {
+        "year": null,
+        "countries": [],
+        "fields": [
+          "Теория относительности"
+        ]
+      }
+    },
+    {
+      "id": "disc_superconductivity",
+      "title": "Сверхпроводимость",
+      "subtitle": "Открытие 1911",
+      "type": "discovery",
+      "basePoints": 4,
+      "rarity": "uncommon",
+      "description": "Полное исчезновение электрического сопротивления материала при охлаждении ниже критической температуры.",
+      "attributes": {
+        "year": 1913,
+        "countries": [],
+        "fields": [
+          "Физика конденсированного состояния"
+        ]
+      }
+    },
+    {
+      "id": "disc_uncertainty",
+      "title": "Принцип неопределённости",
+      "subtitle": "1927 / Премия 1932",
+      "type": "discovery",
+      "basePoints": 4,
+      "rarity": "uncommon",
+      "description": "Фундаментальный предел точности одновременного измерения координаты и импульса частицы.",
+      "attributes": {
+        "year": 1932,
+        "countries": [],
+        "fields": [
+          "Квантовая механика"
+        ]
+      }
+    },
+    {
+      "id": "disc_antimatter",
+      "title": "Предсказание антиматерии",
+      "subtitle": "1928 / Премия 1933",
+      "type": "discovery",
+      "basePoints": 5,
+      "rarity": "uncommon",
+      "description": "Релятивистское уравнение электрона, указавшее на существование античастиц с противоположным зарядом.",
+      "attributes": {
+        "year": 1933,
+        "countries": [],
+        "fields": [
+          "Квантовая механика",
+          "Физика частиц"
+        ]
+      }
+    },
+    {
+      "id": "disc_neutron",
+      "title": "Открытие нейтрона",
+      "subtitle": "Открытие 1932",
+      "type": "discovery",
+      "basePoints": 5,
+      "rarity": "uncommon",
+      "description": "Обнаружение электрически нейтральной частицы ядра, открывшее путь к управляемым ядерным реакциям.",
+      "attributes": {
+        "year": 1935,
+        "countries": [],
+        "fields": [
+          "Ядерная физика"
+        ]
+      }
+    },
+    {
+      "id": "disc_superfluidity",
+      "title": "Сверхтекучесть жидкого гелия",
+      "subtitle": "Открытие 1938",
+      "type": "discovery",
+      "basePoints": 6,
+      "rarity": "uncommon",
+      "description": "Квантовое состояние жидкости, при котором она способна протекать через узкие щели без трения.",
+      "attributes": {
+        "year": 1978,
+        "countries": [],
+        "fields": [
+          "Физика конденсированного состояния"
+        ]
+      }
+    },
+    {
+      "id": "disc_transistor",
+      "title": "Транзисторный эффект",
+      "subtitle": "Изобретение 1947",
+      "type": "discovery",
+      "basePoints": 4,
+      "rarity": "uncommon",
+      "description": "Управление электрическим током в полупроводнике, ставшее фундаментом современной микроэлектроники.",
+      "attributes": {
+        "year": 1956,
+        "countries": [],
+        "fields": [
+          "Электроника",
+          "Физика конденсированного состояния"
+        ]
+      }
+    },
+    {
+      "id": "disc_lasers",
+      "title": "Лазеры и мазеры",
+      "subtitle": "Премия 1964",
+      "type": "discovery",
+      "basePoints": 4,
+      "rarity": "uncommon",
+      "description": "Генерация когерентного излучения на основе принципа вынужденного испускания.",
+      "attributes": {
+        "year": 1964,
+        "countries": [],
+        "fields": [
+          "Оптика и излучение",
+          "Квантовая механика"
+        ]
+      }
+    },
+    {
+      "id": "disc_cmb",
+      "title": "Реликтовое излучение",
+      "subtitle": "Открытие 1964",
+      "type": "discovery",
+      "basePoints": 5,
+      "rarity": "uncommon",
+      "description": "Космический микроволновый фон, сохранившийся со времён ранней Вселенной после Большого взрыва.",
+      "attributes": {
+        "year": 1978,
+        "countries": [],
+        "fields": [
+          "Астрофизика и космология"
+        ]
+      }
+    },
+    {
+      "id": "disc_higgs_boson",
+      "title": "Бозон Хиггса",
+      "subtitle": "Открытие 2012",
+      "type": "discovery",
+      "basePoints": 4,
+      "rarity": "uncommon",
+      "description": "Элементарная частица — квант скалярного поля, завершающая Стандартную модель физики частиц.",
+      "attributes": {
+        "year": 2013,
+        "countries": [],
+        "fields": [
+          "Физика частиц"
+        ]
+      }
+    },
+    {
+      "id": "disc_grav_waves",
+      "title": "Гравитационные волны",
+      "subtitle": "Регистрация 2015",
+      "type": "discovery",
+      "basePoints": 4,
+      "rarity": "uncommon",
+      "description": "Колебания метрики пространства-времени, распространяющиеся со скоростью света при слиянии массивных объектов.",
+      "attributes": {
+        "year": 2017,
+        "countries": [],
+        "fields": [
+          "Теория относительности",
+          "Астрофизика и космология"
+        ]
+      }
+    },
+    {
+      "id": "disc_black_holes",
+      "title": "Чёрные дыры",
+      "subtitle": "Премия 2020",
+      "type": "discovery",
+      "basePoints": 3,
+      "rarity": "common",
+      "description": "Области пространства-времени с экстремально сильным гравитационным притяжением, из которых не выходит даже свет.",
+      "attributes": {
+        "year": 2020,
+        "countries": [],
+        "fields": [
+          "Теория относительности",
+          "Астрофизика и космология"
+        ]
+      }
+    },
+    {
+      "id": "bridge_cavendish",
+      "title": "Кавендишская лаборатория",
+      "subtitle": "Кембридж, Великобритания",
+      "type": "bridge",
+      "basePoints": 5,
+      "rarity": "uncommon",
+      "description": "Знаменитая физическая лаборатория Кембриджского университета, родина десятков нобелевских открытий.",
+      "attributes": {
+        "year": null,
+        "countries": [
+          "Великобритания"
+        ],
+        "fields": [
+          "Атомная физика",
+          "Ядерная физика"
+        ]
+      }
+    },
+    {
+      "id": "bridge_gottingen",
+      "title": "Гёттингенский университет",
+      "subtitle": "Германия",
+      "type": "bridge",
+      "basePoints": 6,
+      "rarity": "uncommon",
+      "description": "Один из главных европейских центров математики и теоретической физики начала XX века.",
+      "attributes": {
+        "year": null,
+        "countries": [
+          "Германия"
+        ],
+        "fields": [
+          "Квантовая механика"
+        ]
+      }
+    },
+    {
+      "id": "bridge_niels_bohr_inst",
+      "title": "Институт Нильса Бора",
+      "subtitle": "Копенгаген, Дания",
+      "type": "bridge",
+      "basePoints": 5,
+      "rarity": "uncommon",
+      "description": "Международный научный центр, ставший штаб-квартирой квантовой революции 1920-х годов.",
+      "attributes": {
+        "year": null,
+        "countries": [
+          "Дания"
+        ],
+        "fields": [
+          "Квантовая механика"
+        ]
+      }
+    },
+    {
+      "id": "bridge_solvay_1927",
+      "title": "Сольвеевский конгресс",
+      "subtitle": "Брюссель, 1927",
+      "type": "bridge",
+      "basePoints": 5,
+      "rarity": "uncommon",
+      "description": "Легендарная международная конференция физиков, определившая интерпретацию квантовой механики.",
+      "attributes": {
+        "year": 1927,
+        "countries": [
+          "Бельгия"
+        ],
+        "fields": [
+          "Квантовая механика"
+        ]
+      }
+    },
+    {
+      "id": "bridge_eth_zurich",
+      "title": "ETH Цюрих",
+      "subtitle": "Швейцария",
+      "type": "bridge",
+      "basePoints": 6,
+      "rarity": "uncommon",
+      "description": "Швейцарская высшая техническая школа Цюриха — альма-матер и место работы выдающихся теоретиков.",
+      "attributes": {
+        "year": null,
+        "countries": [
+          "Швейцария"
+        ],
+        "fields": [
+          "Квантовая механика",
+          "Теория относительности"
+        ]
+      }
+    },
+    {
+      "id": "bridge_ias_princeton",
+      "title": "Институт в Принстоне (IAS)",
+      "subtitle": "США",
+      "type": "bridge",
+      "basePoints": 6,
+      "rarity": "uncommon",
+      "description": "Институт перспективных исследований в Нью-Джерси, собравший крупнейших учёных XX века.",
+      "attributes": {
+        "year": null,
+        "countries": [
+          "США"
+        ],
+        "fields": [
+          "Теория относительности",
+          "Физика частиц"
+        ]
+      }
+    },
+    {
+      "id": "bridge_manhattan",
+      "title": "Манхэттенский проект",
+      "subtitle": "США, 1942–1946",
+      "type": "bridge",
+      "basePoints": 4,
+      "rarity": "uncommon",
+      "description": "Масштабная научно-техническая программа по освоению ядерной энергии в Лос-Аламосе и Чикаго.",
+      "attributes": {
+        "year": null,
+        "countries": [
+          "США"
+        ],
+        "fields": [
+          "Ядерная физика"
+        ]
+      }
+    },
+    {
+      "id": "bridge_bell_labs",
+      "title": "Bell Labs",
+      "subtitle": "США",
+      "type": "bridge",
+      "basePoints": 5,
+      "rarity": "uncommon",
+      "description": "Легендарный исследовательский центр, подаривший миру транзистор и открытие реликтового излучения.",
+      "attributes": {
+        "year": null,
+        "countries": [
+          "США"
+        ],
+        "fields": [
+          "Электроника",
+          "Астрофизика и космология"
+        ]
+      }
+    },
+    {
+      "id": "bridge_caltech",
+      "title": "Caltech",
+      "subtitle": "Пасадина, США",
+      "type": "bridge",
+      "basePoints": 5,
+      "rarity": "uncommon",
+      "description": "Калифорнийский технологический институт — мировой лидер в физике элементарных частиц и астрофизике.",
+      "attributes": {
+        "year": null,
+        "countries": [
+          "США"
+        ],
+        "fields": [
+          "Физика частиц",
+          "Астрофизика и космология"
+        ]
+      }
+    },
+    {
+      "id": "bridge_fian",
+      "title": "ФИАН им. П. Н. Лебедева",
+      "subtitle": "Москва, СССР/Россия",
+      "type": "bridge",
+      "basePoints": 6,
+      "rarity": "uncommon",
+      "description": "Один из старейших и крупнейших научно-исследовательских центров физики в России.",
+      "attributes": {
+        "year": null,
+        "countries": [
+          "СССР",
+          "Россия"
+        ],
+        "fields": [
+          "Оптика и излучение",
+          "Физика конденсированного состояния"
+        ]
+      }
+    },
+    {
+      "id": "bridge_cern",
+      "title": "ЦЕРН (CERN)",
+      "subtitle": "Женева, Швейцария",
+      "type": "bridge",
+      "basePoints": 3,
+      "rarity": "common",
+      "description": "Европейская организация по ядерным исследованиям, где работает Большой адронный коллайдер.",
+      "attributes": {
+        "year": null,
+        "countries": [
+          "Швейцария"
+        ],
+        "fields": [
+          "Физика частиц"
+        ]
+      }
+    },
+    {
+      "id": "bridge_ligo",
+      "title": "Обсерватория LIGO",
+      "subtitle": "США",
+      "type": "bridge",
+      "basePoints": 5,
+      "rarity": "uncommon",
+      "description": "Лазерно-интерферометрическая гравитационно-волновая обсерватория, впервые поймавшая рябь пространства-времени.",
+      "attributes": {
+        "year": 2015,
+        "countries": [
+          "США"
+        ],
+        "fields": [
+          "Теория относительности",
+          "Астрофизика и космология"
+        ]
+      }
+    },
+    {
+      "id": "bridge_leiden",
+      "title": "Лейденская лаборатория",
+      "subtitle": "Нидерланды",
+      "type": "bridge",
+      "basePoints": 8,
+      "rarity": "rare",
+      "description": "Знаменитая криогенная и физическая школа Нидерландов, центр термодинамики и низких температур.",
+      "attributes": {
+        "year": null,
+        "countries": [
+          "Нидерланды"
+        ],
+        "fields": [
+          "Физика конденсированного состояния",
+          "Электродинамика"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "person_roentgen",
+      "target": "disc_xray",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Вильгельм Рентген открыл X-лучи в 1895 году и получил за это первую в истории Нобелевскую премию по физике (1901)."
+    },
+    {
+      "source": "person_laue",
+      "target": "disc_xray",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Макс фон Лауэ в 1912 году открыл дифракцию рентгеновских лучей на кристаллах, доказав их волновую природу."
+    },
+    {
+      "source": "person_roentgen",
+      "target": "person_laue",
+      "type": "influence",
+      "weight": 2.0,
+      "fact": "Открытие Лауэ решило многолетний спор о природе лучей, обнаруженных Рентгеном семнадцатью годами ранее."
+    },
+    {
+      "source": "person_planck",
+      "target": "person_laue",
+      "type": "mentor_student",
+      "weight": 2.2,
+      "fact": "Макс фон Лауэ защитил диссертацию под руководством Макса Планка и был его ассистентом в Берлине."
+    },
+    {
+      "source": "person_lorentz",
+      "target": "disc_relativity",
+      "type": "influence",
+      "weight": 2.2,
+      "fact": "Преобразования Лоренца стали математической основой специальной теории относительности Эйнштейна."
+    },
+    {
+      "source": "person_lorentz",
+      "target": "bridge_leiden",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Хендрик Лоренц возглавлял кафедру теоретической физики в Лейдене и сформировал нидерландскую школу."
+    },
+    {
+      "source": "person_onnes",
+      "target": "bridge_leiden",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Хейке Камерлинг-Оннес основал в Лейдене знаменитую криогенную лабораторию, где впервые сжижил гелий."
+    },
+    {
+      "source": "person_onnes",
+      "target": "disc_superconductivity",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Камерлинг-Оннес открыл сверхпроводимость в 1911 году, наблюдая исчезновение сопротивления ртути при 4,2 K."
+    },
+    {
+      "source": "person_lorentz",
+      "target": "bridge_solvay_1927",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Хендрик Лоренц бессменно председательствовал на первых пяти Сольвеевских конгрессах, включая легендарный конгресс 1927 года."
+    },
+    {
+      "source": "person_michelson",
+      "target": "disc_relativity",
+      "type": "influence",
+      "weight": 2.2,
+      "fact": "Знаменитый опыт Майкельсона — Морли опроверг существование светоносного эфира и подготовил почву для СТО."
+    },
+    {
+      "source": "person_michelson",
+      "target": "person_lorentz",
+      "type": "influence",
+      "weight": 2.0,
+      "fact": "Лоренц разработал гипотезу сокращения длин именно для объяснения отрицательного результата опыта Майкельсона."
+    },
+    {
+      "source": "person_michelson",
+      "target": "bridge_caltech",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "В последние годы жизни Альберт Майкельсон проводил точные измерения скорости света в Калифорнии при поддержке Caltech и обсерватории Маунт-Вилсон."
+    },
+    {
+      "source": "person_becquerel",
+      "target": "disc_radioactivity",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "В 1896 году Анри Беккерель случайно обнаружил спонтанное излучение солей урана."
+    },
+    {
+      "source": "person_curie_m",
+      "target": "disc_radioactivity",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Мария Склодовская-Кюри ввела термин «радиоактивность» и открыла элементы полоний и радий."
+    },
+    {
+      "source": "person_curie_p",
+      "target": "disc_radioactivity",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Пьер Кюри изучил физические свойства радиации и доказал непрерывное выделение тепла солями радия."
+    },
+    {
+      "source": "person_curie_m",
+      "target": "person_curie_p",
+      "type": "co_laureate",
+      "weight": 2.5,
+      "fact": "Супруги Мария и Пьер Кюри разделили Нобелевскую премию 1903 года за совместные исследования явлений радиации."
+    },
+    {
+      "source": "person_becquerel",
+      "target": "person_curie_m",
+      "type": "co_laureate",
+      "weight": 2.5,
+      "fact": "Анри Беккерель и Мария Кюри получили Нобелевскую премию по физике 1903 года за открытие и изучение радиоактивности."
+    },
+    {
+      "source": "person_becquerel",
+      "target": "person_curie_p",
+      "type": "co_laureate",
+      "weight": 2.5,
+      "fact": "Анри Беккерель и Пьер Кюри разделили Нобелевскую премию 1903 года."
+    },
+    {
+      "source": "person_curie_m",
+      "target": "bridge_solvay_1927",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Мария Кюри была единственной женщиной на знаменитой фотографии участников Пятого Сольвеевского конгресса 1927 года."
+    },
+    {
+      "source": "person_thomson",
+      "target": "disc_electron",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Джозеф Джон Томсон открыл электрон в 1897 году при изучении катодных лучей."
+    },
+    {
+      "source": "person_thomson",
+      "target": "bridge_cavendish",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Дж. Дж. Томсон возглавлял Кавендишскую лабораторию в Кембридже в течение 35 лет."
+    },
+    {
+      "source": "person_chadwick",
+      "target": "disc_neutron",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Джеймс Чедвик в 1932 году открыл нейтрон, бомбардируя бериллий альфа-частицами."
+    },
+    {
+      "source": "person_chadwick",
+      "target": "bridge_cavendish",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Джеймс Чедвик открыл нейтрон, работая заместителем Резерфорда в Кавендишской лаборатории."
+    },
+    {
+      "source": "person_chadwick",
+      "target": "bridge_manhattan",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Джеймс Чедвик возглавлял британскую научную миссию в рамках Манхэттенского проекта."
+    },
+    {
+      "source": "person_kapitsa",
+      "target": "bridge_cavendish",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Пётр Капица более десяти лет работал в Кавендишской лаборатории под руководством Резерфорда и создал там знаменитый «Клуб Капицы»."
+    },
+    {
+      "source": "person_thomson",
+      "target": "person_bohr",
+      "type": "mentor_student",
+      "weight": 2.2,
+      "fact": "Молодой Нильс Бор приехал в Кембридж на стажировку к Дж. Дж. Томсону, прежде чем перейти к Резерфорду."
+    },
+    {
+      "source": "person_planck",
+      "target": "disc_quantum_hypothesis",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Макс Планк в 1900 году ввёл квант действия h, объяснив спектр излучения абсолютно чёрного тела."
+    },
+    {
+      "source": "person_planck",
+      "target": "person_einstein",
+      "type": "influence",
+      "weight": 2.0,
+      "fact": "Эйнштейн развил гипотезу квантов Планка, предположив, что свет сам состоит из дискретных квантов — фотонов."
+    },
+    {
+      "source": "person_planck",
+      "target": "bridge_solvay_1927",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Макс Планк был одним из главных авторитетов на Сольвеевских конгрессах в Брюсселе."
+    },
+    {
+      "source": "person_einstein",
+      "target": "disc_photoelectric",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Альберт Эйнштейн получил Нобелевскую премию 1921 года именно за объяснение закона фотоэлектрического эффекта."
+    },
+    {
+      "source": "person_einstein",
+      "target": "disc_relativity",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Альберт Эйнштейн создал специальную (1905) и общую (1915) теории относительности."
+    },
+    {
+      "source": "person_einstein",
+      "target": "bridge_eth_zurich",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Эйнштейн окончил Политехникум Цюриха (ETH) и позже преподавал там теоретическую физику."
+    },
+    {
+      "source": "person_einstein",
+      "target": "bridge_ias_princeton",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "С 1933 года до конца жизни Эйнштейн работал профессором Института перспективных исследований в Принстоне."
+    },
+    {
+      "source": "person_einstein",
+      "target": "bridge_solvay_1927",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "На Пятом Сольвеевском конгрессе (1927) Эйнштейн вступил в знаменитый спор с Бором о полноте квантовой механики."
+    },
+    {
+      "source": "person_einstein",
+      "target": "person_bohr",
+      "type": "influence",
+      "weight": 2.0,
+      "fact": "Многолетние дискуссии Бора и Эйнштейна («Бог не играет в кости») помогли отточить основы квантовой теории."
+    },
+    {
+      "source": "person_einstein",
+      "target": "disc_grav_waves",
+      "type": "influence",
+      "weight": 2.0,
+      "fact": "Альберт Эйнштейн предсказал существование гравитационных волн в 1916 году на основе уравнений ОТО."
+    },
+    {
+      "source": "person_bohr",
+      "target": "bridge_niels_bohr_inst",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Нильс Бор основал Институт теоретической физики в Копенгагене и превратил его в мировой центр квантовой науки."
+    },
+    {
+      "source": "person_bohr",
+      "target": "bridge_solvay_1927",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Нильс Бор защищал копенгагенскую интерпретацию квантовой механики на Пятом Сольвеевском конгрессе."
+    },
+    {
+      "source": "person_de_broglie",
+      "target": "bridge_solvay_1927",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "На Сольвеевском конгрессе 1927 года Луи де Бройль представил концепцию волны-пилота."
+    },
+    {
+      "source": "person_de_broglie",
+      "target": "person_einstein",
+      "type": "influence",
+      "weight": 2.0,
+      "fact": "Именно высокая оценка Эйнштейна привлекла внимание мировой физики к диссертации де Бройля о волнах материи."
+    },
+    {
+      "source": "person_de_broglie",
+      "target": "person_schrodinger",
+      "type": "influence",
+      "weight": 2.2,
+      "fact": "Гипотеза волн материи де Бройля напрямую вдохновила Шрёдингера на вывод его знаменитого волнового уравнения."
+    },
+    {
+      "source": "person_heisenberg",
+      "target": "disc_uncertainty",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Вернер Гейзенберг сформулировал принцип неопределённости в 1927 году."
+    },
+    {
+      "source": "person_heisenberg",
+      "target": "bridge_gottingen",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Гейзенберг разработал матричную механику, работая ассистентом Макса Борна в Гёттингене."
+    },
+    {
+      "source": "person_heisenberg",
+      "target": "bridge_niels_bohr_inst",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Принцип неопределённости Гейзенберг вывел во время работы в Институте Нильса Бора в Копенгагене."
+    },
+    {
+      "source": "person_heisenberg",
+      "target": "bridge_solvay_1927",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "На конгрессе 1927 года Гейзенберг и Борн выступили с программным докладом о новой квантовой механике."
+    },
+    {
+      "source": "person_born",
+      "target": "person_heisenberg",
+      "type": "mentor_student",
+      "weight": 2.2,
+      "fact": "Макс Борн был научным наставником Вернера Гейзенберга в Гёттингене и соавтором матричной механики."
+    },
+    {
+      "source": "person_born",
+      "target": "bridge_gottingen",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Макс Борн возглавлял кафедру теоретической физики и создал гёттингенскую школу квантовой механики."
+    },
+    {
+      "source": "person_born",
+      "target": "bridge_solvay_1927",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Макс Борн был одним из ключевых докладчиков на Пятом Сольвеевском конгрессе 1927 года."
+    },
+    {
+      "source": "person_born",
+      "target": "disc_uncertainty",
+      "type": "influence",
+      "weight": 2.0,
+      "fact": "Вероятностная интерпретация волновой функции Макса Борна легла в основу понимания квантовой неопределённости."
+    },
+    {
+      "source": "person_schrodinger",
+      "target": "person_dirac",
+      "type": "co_laureate",
+      "weight": 2.5,
+      "fact": "Эрвин Шрёдингер и Пол Дирак разделили Нобелевскую премию по физике 1933 года за развитие атомной теории."
+    },
+    {
+      "source": "person_schrodinger",
+      "target": "bridge_solvay_1927",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Эрвин Шрёдингер представлял волновую механику на Пятом Сольвеевском конгрессе 1927 года."
+    },
+    {
+      "source": "person_dirac",
+      "target": "disc_antimatter",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "В 1928 году Пол Дирак вывел релятивистское уравнение электрона и предсказал существование позитрона — первой античастицы."
+    },
+    {
+      "source": "person_dirac",
+      "target": "bridge_niels_bohr_inst",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Пол Дирак регулярно работал в Институте Нильса Бора, обсуждая основы квантовой теории."
+    },
+    {
+      "source": "person_dirac",
+      "target": "bridge_ias_princeton",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Пол Дирак неоднократно читал лекции и проводил исследования в Институте перспективных исследований в Принстоне."
+    },
+    {
+      "source": "person_pauli",
+      "target": "bridge_eth_zurich",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Вольфганг Паули много лет возглавлял кафедру теоретической физики в ETH Цюрих."
+    },
+    {
+      "source": "person_pauli",
+      "target": "bridge_gottingen",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "В начале карьеры Вольфганг Паули работал ассистентом Макса Борна в Гёттингене."
+    },
+    {
+      "source": "person_pauli",
+      "target": "bridge_niels_bohr_inst",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Паули тесно сотрудничал с Нильсом Бором в Копенгагене и был строгим критиком квантовых теорий."
+    },
+    {
+      "source": "person_pauli",
+      "target": "bridge_ias_princeton",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "В годы Второй мировой войны Вольфганг Паули занимал пост профессора в Принстонском институте (IAS)."
+    },
+    {
+      "source": "person_fermi",
+      "target": "disc_neutron",
+      "type": "influence",
+      "weight": 2.0,
+      "fact": "После открытия нейтрона Чедвиком Энрико Ферми открыл искусственную радиоактивность, вызываемую медленными нейтронами."
+    },
+    {
+      "source": "person_fermi",
+      "target": "bridge_manhattan",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Энрико Ферми запустил первый в мире ядерный реактор («Чикагская поленница-1») и руководил отделом в Манхэттенском проекте."
+    },
+    {
+      "source": "person_fermi",
+      "target": "disc_radioactivity",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Ферми получил Нобелевскую премию 1938 года за получение новых радиоактивных элементов путём нейтронного облучения."
+    },
+    {
+      "source": "person_feynman",
+      "target": "bridge_manhattan",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Молодой Ричард Фейнман возглавлял группу теоретических расчётов в Лос-Аламосе в рамках Манхэттенского проекта."
+    },
+    {
+      "source": "person_feynman",
+      "target": "bridge_caltech",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Ричард Фейнман преподавал в Caltech более 35 лет и создал там знаменитые «Фейнмановские лекции по физике»."
+    },
+    {
+      "source": "person_feynman",
+      "target": "person_dirac",
+      "type": "influence",
+      "weight": 2.0,
+      "fact": "Интеграл по траекториям Фейнмана вырос из краткого замечания в статье Пола Дирака о роли лагранжиана в квантовой механике."
+    },
+    {
+      "source": "person_bardeen",
+      "target": "disc_transistor",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Джон Бардин совместно с Браттейном и Шокли изобрёл транзистор и получил за это первую Нобелевскую премию (1956)."
+    },
+    {
+      "source": "person_bardeen",
+      "target": "disc_superconductivity",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Вместе с Купером и Шриффером Джон Бардин создал микроскопическую теорию сверхпроводимости БКШ (премия 1972)."
+    },
+    {
+      "source": "person_bardeen",
+      "target": "bridge_bell_labs",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Первый действующий транзистор был создан Джоном Бардином и коллегами в лабораториях Bell Labs в 1947 году."
+    },
+    {
+      "source": "person_landau",
+      "target": "disc_superfluidity",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Лев Ландау получил Нобелевскую премию 1962 года за создание теории сверхтекучести жидкого гелия."
+    },
+    {
+      "source": "person_kapitsa",
+      "target": "disc_superfluidity",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Пётр Капица экспериментально открыл сверхтекучесть жидкого гелия-II в 1938 году."
+    },
+    {
+      "source": "person_kapitsa",
+      "target": "person_landau",
+      "type": "influence",
+      "weight": 2.2,
+      "fact": "Капица пригласил Ландау возглавить теоротдел ИФП, а в 1939 году добился его освобождения из заключения."
+    },
+    {
+      "source": "person_landau",
+      "target": "bridge_niels_bohr_inst",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Лев Ландау стажировался в Институте Нильса Бора в Копенгагене и называл Бора своим единственным учителем."
+    },
+    {
+      "source": "person_ginzburg",
+      "target": "disc_superconductivity",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Виталий Гинзбург получил Нобелевскую премию 2003 года за феноменологическую теорию сверхпроводимости Гинзбурга — Ландау."
+    },
+    {
+      "source": "person_ginzburg",
+      "target": "person_landau",
+      "type": "influence",
+      "weight": 2.2,
+      "fact": "В 1950 году Гинзбург и Ландау опубликовали классическую теорию сверхпроводимости Гинзбурга — Ландау."
+    },
+    {
+      "source": "person_ginzburg",
+      "target": "bridge_fian",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Виталий Гинзбург проработал в ФИАН более 60 лет и возглавлял там теоретический отдел после Игоря Тамма."
+    },
+    {
+      "source": "person_basov",
+      "target": "disc_lasers",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Николай Басов (вместе с Прохоровым и Таунсом) получил премию 1964 года за создание принципа работы лазеров и мазеров."
+    },
+    {
+      "source": "person_basov",
+      "target": "bridge_fian",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Николай Басов создал первые квантовые генераторы в ФИАН и долгие годы был директором института."
+    },
+    {
+      "source": "disc_lasers",
+      "target": "disc_photoelectric",
+      "type": "influence",
+      "weight": 1.8,
+      "fact": "Идея вынужденного излучения, лежащая в основе лазеров, опирается на квантовую природу света (фотоны), показанную в фотоэффекте."
+    },
+    {
+      "source": "person_penzias",
+      "target": "disc_cmb",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "В 1964 году Арно Пензиас и Роберт Вильсон случайно обнаружили космическое реликтовое излучение."
+    },
+    {
+      "source": "person_penzias",
+      "target": "bridge_bell_labs",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Реликтовое излучение было открыто Пензиасом и Вильсоном на рупорной антенне Bell Labs в Холмделе."
+    },
+    {
+      "source": "person_penzias",
+      "target": "person_kapitsa",
+      "type": "co_laureate",
+      "weight": 2.5,
+      "fact": "Арно Пензиас и Пётр Капица разделили Нобелевскую премию по физике 1978 года (за разные открытия)."
+    },
+    {
+      "source": "person_higgs",
+      "target": "disc_higgs_boson",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Питер Хиггс в 1964 году предсказал существование массивного скалярного бозона, подтверждённого спустя почти полвека."
+    },
+    {
+      "source": "person_higgs",
+      "target": "bridge_cern",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Теория Питера Хиггса была экспериментально подтверждена на Большом адронном коллайдере в ЦЕРН в 2012 году."
+    },
+    {
+      "source": "disc_higgs_boson",
+      "target": "bridge_cern",
+      "type": "institution",
+      "weight": 2.0,
+      "fact": "Бозон Хиггса был открыт коллаборациями ATLAS и CMS на Большом адронном коллайдере в ЦЕРН 4 июля 2012 года."
+    },
+    {
+      "source": "person_thorne",
+      "target": "disc_grav_waves",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Кип Торн рассчитал сигналы от слияний чёрных дыр и получил премию 2017 года за вклад в обнаружение гравитационных волн."
+    },
+    {
+      "source": "person_thorne",
+      "target": "bridge_ligo",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Кип Торн стал одним из сооснователей лазерно-интерферометрической обсерватории LIGO."
+    },
+    {
+      "source": "person_thorne",
+      "target": "bridge_caltech",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Кип Торн — профессор Caltech, воспитавший целую плеяду специалистов по релятивистской астрофизике."
+    },
+    {
+      "source": "person_thorne",
+      "target": "disc_black_holes",
+      "type": "influence",
+      "weight": 2.0,
+      "fact": "Первая регистрация гравитационных волн, к которой привёл Кип Торн, стала прямым наблюдением слияния двух чёрных дыр."
+    },
+    {
+      "source": "disc_grav_waves",
+      "target": "bridge_ligo",
+      "type": "institution",
+      "weight": 2.2,
+      "fact": "14 сентября 2015 года детекторы LIGO впервые в истории напрямую зарегистрировали гравитационные волны (сигнал GW150914)."
+    },
+    {
+      "source": "person_penrose",
+      "target": "disc_black_holes",
+      "type": "discovery",
+      "weight": 2.5,
+      "fact": "Роджер Пенроуз доказал, что образование чёрных дыр является неизбежным следствием общей теории относительности."
+    },
+    {
+      "source": "person_penrose",
+      "target": "disc_relativity",
+      "type": "influence",
+      "weight": 2.2,
+      "fact": "Топологические методы Пенроуза преобразили современную математическую теорию общей относительности."
+    },
+    {
+      "source": "disc_black_holes",
+      "target": "disc_relativity",
+      "type": "influence",
+      "weight": 2.0,
+      "fact": "Существование чёрных дыр напрямую вытекает из решений уравнений общей теории относительности Эйнштейна."
+    },
+    {
+      "source": "disc_grav_waves",
+      "target": "disc_relativity",
+      "type": "influence",
+      "weight": 2.0,
+      "fact": "Гравитационные волны — одно из ключевых предсказаний общей теории относительности, подтверждённое ровно через 100 лет."
+    },
+    {
+      "source": "disc_electron",
+      "target": "bridge_cavendish",
+      "type": "institution",
+      "weight": 2.0,
+      "fact": "Открытие электрона в 1897 году было сделано именно в стенах Кавендишской лаборатории."
+    },
+    {
+      "source": "disc_quantum_hypothesis",
+      "target": "disc_photoelectric",
+      "type": "influence",
+      "weight": 2.0,
+      "fact": "Объяснение фотоэффекта стало первым триумфальным подтверждением гипотезы квантов энергии."
+    },
+    {
+      "source": "disc_antimatter",
+      "target": "bridge_cern",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "В ЦЕРН сегодня синтезируют и изучают атомы антиводорода — прямое развитие предсказания Дирака."
+    },
+    {
+      "source": "disc_transistor",
+      "target": "bridge_bell_labs",
+      "type": "institution",
+      "weight": 2.0,
+      "fact": "Точечный транзистор был продемонстрирован в Bell Labs 23 декабря 1947 года."
+    },
+    {
+      "source": "disc_cmb",
+      "target": "bridge_bell_labs",
+      "type": "institution",
+      "weight": 2.0,
+      "fact": "Антенна Bell Labs в Холмделе, предназначавшаяся для спутниковой связи, случайно открыла эхо Большого взрыва."
+    },
+    {
+      "source": "disc_superconductivity",
+      "target": "bridge_leiden",
+      "type": "institution",
+      "weight": 2.0,
+      "fact": "Явление сверхпроводимости впервые наблюдали в Лейденской криогенной лаборатории."
+    },
+    {
+      "source": "disc_superconductivity",
+      "target": "disc_superfluidity",
+      "type": "influence",
+      "weight": 2.0,
+      "fact": "Сверхпроводимость можно рассматривать как сверхтекучесть электронной жидкости в металле."
+    },
+    {
+      "source": "disc_neutron",
+      "target": "bridge_manhattan",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Открытие нейтрона сделало возможной цепную ядерную реакцию, лежавшую в основе Манхэттенского проекта."
+    },
+    {
+      "source": "disc_lasers",
+      "target": "bridge_fian",
+      "type": "institution",
+      "weight": 2.0,
+      "fact": "В ФИАН были созданы первые советские мазеры и полупроводниковые лазеры."
+    },
+    {
+      "source": "disc_lasers",
+      "target": "bridge_ligo",
+      "type": "institution",
+      "weight": 1.8,
+      "fact": "Детекторы гравитационных волн LIGO используют сверхстабильные лазерные интерферометры длиной 4 км."
+    },
+    {
+      "source": "person_pauli",
+      "target": "disc_antimatter",
+      "type": "influence",
+      "weight": 1.8,
+      "fact": "Вольфганг Паули глубоко анализировал уравнение Дирака и проблему отрицательных энергий, приведшую к концепции античастиц."
+    },
+    {
+      "source": "person_ginzburg",
+      "target": "disc_cmb",
+      "type": "influence",
+      "weight": 1.8,
+      "fact": "Работы Виталия Гинзбурга по радиоастрономии и космическим лучам тесно связаны с изучением фонового излучения Вселенной."
+    },
+    {
+      "source": "person_einstein",
+      "target": "disc_lasers",
+      "type": "influence",
+      "weight": 2.0,
+      "fact": "Ещё в 1917 году Альберт Эйнштейн теоретически предсказал явление вынужденного излучения, на котором работают все лазеры."
+    },
+    {
+      "source": "person_bohr",
+      "target": "disc_quantum_hypothesis",
+      "type": "influence",
+      "weight": 2.0,
+      "fact": "Нильс Бор применил гипотезу квантов Планка к строению атома, объяснив дискретность атомных спектров."
+    },
+    {
+      "source": "person_onnes",
+      "target": "disc_superfluidity",
+      "type": "influence",
+      "weight": 1.8,
+      "fact": "Камерлинг-Оннес впервые получил жидкий гелий, в котором позже была открыта сверхтекучесть."
+    }
+  ]
+}
