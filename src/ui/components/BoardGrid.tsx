@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import type { Board, Position } from '../../engine/types';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { DeckIndex } from '../../engine/graph';
+import type { Board, Position } from '../../engine/types';
 import { BoardCell } from './BoardCell';
 
 interface BoardGridProps {
@@ -9,12 +9,20 @@ interface BoardGridProps {
   readonly availableCells: readonly Position[];
   readonly hintPos: Position | null;
   readonly latestPos: Position | null;
+  readonly seed: string;
   readonly onCellClick: (pos: Position) => void;
 }
 
-const MIN_ZOOM = 0.65;
-const MAX_ZOOM = 1.45;
-const ZOOM_STEP = 0.15;
+const MIN_CELL = 46;
+const MAX_CELL = 92;
+const STEP_CELL = 10;
+
+function getDefaultCellSize(): number {
+  if (typeof window !== 'undefined' && window.innerWidth <= 560) {
+    return 58;
+  }
+  return 76;
+}
 
 export function BoardGrid({
   board,
@@ -22,28 +30,41 @@ export function BoardGrid({
   availableCells,
   hintPos,
   latestPos,
+  seed,
   onCellClick,
 }: BoardGridProps) {
-  const [zoom, setZoom] = useState<number>(1);
+  const [cellSize, setCellSize] = useState<number>(getDefaultCellSize);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+
+  const centerBoard = useCallback((behavior: ScrollBehavior = 'smooth') => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const left = Math.max(0, (el.scrollWidth - el.clientWidth) / 2);
+    const top = Math.max(0, (el.scrollHeight - el.clientHeight) / 2);
+    el.scrollTo({ left, top, behavior });
+  }, []);
+
+  // Автоцентрирование при загрузке и старте новой партии
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => centerBoard('auto'));
+    return () => cancelAnimationFrame(raf);
+  }, [seed, centerBoard]);
 
   const targetKeys = new Set(availableCells.map((p) => `${p.x},${p.y}`));
 
-  const zoomOut = () => setZoom((z) => Math.max(MIN_ZOOM, Number((z - ZOOM_STEP).toFixed(2))));
-  const zoomIn = () => setZoom((z) => Math.min(MAX_ZOOM, Number((z + ZOOM_STEP).toFixed(2))));
-  const zoomReset = () => setZoom(1);
+  const zoomOut = () => setCellSize((s) => Math.max(MIN_CELL, s - STEP_CELL));
+  const zoomIn = () => setCellSize((s) => Math.min(MAX_CELL, s + STEP_CELL));
 
   return (
     <section className="board-wrapper" aria-label="Игровое поле 11 на 11">
       <div className="board-toolbar">
-        <span className="board-hint-text">
-          Нажмите на карту в руке, затем на подсвеченную соседнюю клетку
-        </span>
+        <span className="board-hint-text">Выберите карту → нажмите на клетку</span>
         <div className="zoom-controls">
+          <button type="button" onClick={() => centerBoard('smooth')} aria-label="В центр поля">
+            🎯
+          </button>
           <button type="button" onClick={zoomOut} aria-label="Уменьшить масштаб">
             −
-          </button>
-          <button type="button" onClick={zoomReset} aria-label="Сбросить масштаб">
-            {Math.round(zoom * 100)}%
           </button>
           <button type="button" onClick={zoomIn} aria-label="Увеличить масштаб">
             +
@@ -51,13 +72,10 @@ export function BoardGrid({
         </div>
       </div>
 
-      <div className="board-scroll-area">
+      <div className="board-scroll-area" ref={scrollRef}>
         <div
           className="board-grid"
-          style={{
-            transform: `scale(${zoom})`,
-            transformOrigin: 'top left',
-          }}
+          style={{ ['--cell-size' as string]: `${cellSize}px` }}
         >
           {board.map((row) =>
             row.map((cell) => {
