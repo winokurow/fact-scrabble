@@ -1,3 +1,4 @@
+import './styles.css';
 import { useEffect, useState } from 'react';
 import { useGameStore } from '../state/useGameStore';
 import { BoardGrid } from './components/BoardGrid';
@@ -7,7 +8,7 @@ import { FactModal } from './components/FactModal';
 import { HandBar } from './components/HandBar';
 import { LinkLog } from './components/LinkLog';
 import { ShareModal } from './components/ShareModal';
-import './styles.css';
+
 
 export function App() {
   const {
@@ -175,14 +176,15 @@ export function App() {
 
       <main className="workspace">
         <div className="play-column">
-          <BoardGrid
-            board={game.board}
-            deckIndex={deckIndex}
-            availableCells={validPlacementCells}
-            hintPos={hintPos}
-            latestPos={latestMove}
-            onCellClick={placeSelectedCard}
-          />
+        <BoardGrid
+          board={game.board}
+          deckIndex={deckIndex}
+          availableCells={validPlacementCells}
+          hintPos={hintPos}
+          latestPos={latestMove}
+          seed={game.seed}
+          onCellClick={placeSelectedCard}
+        />
 
           <CardPreview card={selectedCard} />
 

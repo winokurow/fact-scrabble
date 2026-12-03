@@ -1,234 +1,174 @@
 :root {
-    --bg: #f4f6f9;
-    --surface: #ffffff;
-    --border: #d8dee9;
-    --text: #1e2430;
-    --muted: #5c667a;
-    --accent: #2563eb;
-    --accent-soft: #dbeafe;
-    --danger: #dc2626;
-    --danger-soft: #fee2e2;
-    --person: #1d4ed8;
-    --discovery: #047857;
-    --bridge: #b45309;
-  }
-  
-  * {
-    box-sizing: border-box;
-  }
-  
-  body {
-    margin: 0;
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-  }
-  
-  .app-shell {
-    max-width: 1360px;
-    margin: 0 auto;
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  
-  .top-bar {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 10px 14px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  
-  .brand h1 {
-    margin: 0;
-    font-size: 1.1rem;
-  }
-  
-  .deck-badge {
-    font-size: 0.75rem;
-    background: var(--accent-soft);
-    color: var(--accent);
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-weight: 600;
-  }
-  
-  .hud-stats {
-    display: flex;
-    gap: 8px;
-  }
-  
-  .stat-pill {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 4px 10px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.85rem;
-  }
-  
-  .mode-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  
-  button {
-    cursor: pointer;
-    font: inherit;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    padding: 6px 12px;
-    transition: background 0.15s, border-color 0.15s;
-  }
-  
-  button:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-  
-  .primary-btn {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-    font-weight: 600;
-  }
-  
-  .feedback-banner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-  }
-  
-  .feedback-banner.is-error {
-    background: var(--danger-soft);
-    color: var(--danger);
-    border: 1px solid #fca5a5;
-  }
-  
-  .feedback-banner.is-info {
-    background: var(--accent-soft);
-    color: var(--accent);
-    border: 1px solid #93c5fd;
-  }
-  
-  .gameover-banner {
-    background: var(--surface);
-    border: 2px solid var(--accent);
-    border-radius: 12px;
-    padding: 14px;
-    text-align: center;
-  }
-  
-  .gameover-banner h2 {
-    margin: 0 0 6px;
-  }
-  
-  /* 1. Защита от растягивания Grid-колонок шире экрана */
-  .workspace {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
-    gap: 12px;
-    align-items: start;
-  }
-
-  .play-column,
-  .board-wrapper,
-  .hand-section {
-    min-width: 0;
-    max-width: 100%;
-  }
-
-@media (max-width: 900px) {
-  .workspace {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-  
-  .play-column {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  
-  /* Board 11x11 (ADR-001: DOM + CSS Grid) */
-  .board-wrapper {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 10px;
-  }
-  
-  .board-toolbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-  
-  .zoom-controls {
-    display: flex;
-    gap: 4px;
-  }
-  
-  .zoom-controls button {
-    padding: 3px 8px;
-    font-size: 0.8rem;
-  }
-  
-  .board-scroll-area {
-    overflow: auto;
-    max-height: 62vh;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: #eef2f6;
-    padding: 6px;
-  }
-  
-/* Заменить фиксированные 76px на переменную --cell-size */
-.board-grid {
-  --cell-size: 76px;
-  display: grid;
-  grid-template-columns: repeat(11, var(--cell-size));
-  grid-template-rows: repeat(11, var(--cell-size));
-  gap: 4px;
-  width: max-content;
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --border: #d8dee9;
+  --text: #1e2430;
+  --muted: #5c667a;
+  --accent: #2563eb;
+  --accent-soft: #dbeafe;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --person: #1d4ed8;
+  --discovery: #047857;
+  --bridge: #b45309;
 }
 
-.board-cell {
-  width: var(--cell-size);
-  height: var(--cell-size);
-  padding: 3px;
-  border-radius: 6px;
-  border: 1px solid #cbd5e1;
-  background: #f8fafc;
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-shell {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.top-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 8px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.deck-badge {
+  font-size: 0.75rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.hud-stats {
+  display: flex;
+  gap: 8px;
+}
+
+.stat-pill {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.mode-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 6px 12px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.primary-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.feedback-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.feedback-banner.is-error {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid #fca5a5;
+}
+
+.feedback-banner.is-info {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid #93c5fd;
+}
+
+.gameover-banner {
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 14px;
   text-align: center;
-  position: relative;
+}
+
+.gameover-banner h2 {
+  margin: 0 0 6px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 12px;
+  align-items: start;
+}
+
+.play-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.play-column,
+.board-wrapper,
+.hand-section {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Игровое поле 11x11 */
+.board-wrapper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
 }
 
 .board-toolbar {
@@ -254,258 +194,400 @@
   flex-shrink: 0;
 }
 
-/* Улучшенный мобильный режим */
-@media (max-width: 560px) {
-  .app-shell {
-    padding: 6px;
-    gap: 6px;
-  }
-
-  .top-bar {
-    padding: 8px 10px;
-    gap: 6px;
-  }
-
-  .brand h1 {
-    font-size: 0.95rem;
-  }
-
-  .hud-stats {
-    width: 100%;
-    justify-content: space-between;
-    gap: 4px;
-  }
-
-  .stat-pill {
-    padding: 3px 6px;
-    font-size: 0.74rem;
-    gap: 4px;
-    flex: 1 1 auto;
-    justify-content: center;
-  }
-
-  .mode-controls {
-    width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    gap: 6px;
-    padding-bottom: 2px;
-  }
-
-  .mode-controls button {
-    white-space: nowrap;
-    padding: 5px 9px;
-    font-size: 0.76rem;
-    flex-shrink: 0;
-  }
-
-  .board-wrapper {
-    padding: 6px;
-  }
-
-  .board-scroll-area {
-    height: 48dvh;
-    max-height: 48dvh;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-x pan-y;
-  }
-
-  /* Прячем пустую заглушку превью на мобильных */
-  .card-preview.is-empty {
-    display: none;
-  }
-
-  .card-preview {
-    padding: 8px 10px;
-  }
-
-  /* Рука всегда закреплена внизу, 5 карт листаются горизонтально */
-  .hand-section {
-    position: sticky;
-    bottom: 0;
-    z-index: 20;
-    padding: 8px;
-    box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.18);
-  }
-
-  .hand-cards {
-    display: flex;
-    overflow-x: auto;
-    gap: 8px;
-    scroll-snap-type: x proximity;
-    padding-bottom: 4px;
-  }
-
-  .hand-card {
-    flex: 0 0 132px;
-    min-height: 78px;
-    padding: 6px 8px;
-    scroll-snap-align: start;
-  }
-
-  .hand-card-title {
-    font-size: 0.76rem;
-  }
-
-  .hand-actions {
-    justify-content: space-between;
-  }
-
-  .hand-actions button {
-    flex: 1;
-    padding: 6px 8px;
-    font-size: 0.78rem;
-  }
+.zoom-controls button {
+  padding: 3px 8px;
+  font-size: 0.8rem;
 }
-  
-  /* Link log */
-  .link-log {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px;
-    max-height: 82vh;
-    overflow-y: auto;
-  }
-  
-  .link-log h3 {
-    margin: 0 0 8px;
-    font-size: 0.95rem;
-  }
-  
-  .link-log-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  
-  .link-log-entry {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px;
-    font-size: 0.82rem;
-    background: #fafbfd;
-  }
-  
-  .log-entry-head {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 4px;
-    font-weight: 600;
-  }
-  
-  .log-entry-fact {
-    color: var(--text);
-    line-height: 1.3;
-    margin-top: 3px;
-  }
-  
-  .log-neighbor {
-    font-weight: 600;
-    color: var(--accent);
-  }
-  
-  /* Modal */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.48);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    z-index: 50;
-  }
-  
-  .modal-card {
-    background: var(--surface);
-    border-radius: 14px;
-    max-width: 480px;
-    width: 100%;
-    padding: 18px;
-    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
-  }
-  
-  .modal-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  
-  .modal-header h3 {
-    margin: 0;
-  }
-  
-  .modal-badge {
-    background: #dcfce7;
-    color: #15803d;
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-size: 0.85rem;
-  }
-  
-  .fact-list {
-    list-style: none;
-    padding: 0;
-    margin: 12px 0 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  
-  .fact-item {
-    background: var(--bg);
-    border-radius: 8px;
-    padding: 10px;
-  }
-  
-  .fact-item-header {
-    display: flex;
-    justify-content: space-between;
-    font-weight: 600;
-    font-size: 0.86rem;
-    margin-bottom: 4px;
-  }
-  
-  .fact-weight {
-    color: var(--muted);
-    font-size: 0.78rem;
-  }
-  
-  .fact-text {
-    margin: 0;
-    font-size: 0.85rem;
-    line-height: 1.35;
-  }
-  
-  .muted {
-    color: var(--muted);
-    font-size: 0.84rem;
-    margin: 0;
-  }
-  
-  /* Mobile adaptation (375x667 and tablets) */
-  @media (max-width: 900px) {
-    .link-log {
-      max-height: none;
-    }
-  }
-  
-  @media (max-width: 560px) {
-    .hand-cards {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  
-    .board-scroll-area {
-      max-height: 50vh;
-    }
-  }
 
-  /* ShareModal & Encyclopedia */
+.board-scroll-area {
+  overflow: auto;
+  max-height: 62vh;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #eef2f6;
+  padding: 6px;
+}
+
+.board-grid {
+  --cell-size: 76px;
+  display: grid;
+  grid-template-columns: repeat(11, var(--cell-size));
+  grid-template-rows: repeat(11, var(--cell-size));
+  gap: 4px;
+  width: max-content;
+}
+
+.board-cell {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  padding: 2px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}
+
+.board-cell.bonus-double_link {
+  background: #fef3c7;
+  border-color: #f59e0b;
+}
+
+.board-cell.bonus-double_turn {
+  background: #ede9fe;
+  border-color: #8b5cf6;
+}
+
+.board-cell.bonus-bonus_points {
+  background: #dcfce7;
+  border-color: #22c55e;
+}
+
+.board-cell.is-target {
+  border: 2px dashed var(--accent);
+  background: #eff6ff;
+}
+
+.board-cell.is-hint {
+  border: 2px solid #eab308;
+  background: #fef9c3;
+}
+
+.board-cell.is-latest .placed-card {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.cell-bonus-label {
+  margin: auto;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--muted);
+  line-height: 1.1;
+}
+
+.placed-card {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 4px;
+  background: #ffffff;
+  border-top: 3px solid var(--person);
+  padding: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.placed-card.type-discovery {
+  border-top-color: var(--discovery);
+}
+
+.placed-card.type-bridge {
+  border-top-color: var(--bridge);
+}
+
+.placed-card-badge {
+  display: block;
+  width: 100%;
+  font-size: 0.5rem;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.placed-card-title {
+  width: 100%;
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.placed-card-points {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+/* Превью выбранной карты */
+.card-preview {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--person);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.card-preview.type-discovery {
+  border-left-color: var(--discovery);
+}
+
+.card-preview.type-bridge {
+  border-left-color: var(--bridge);
+}
+
+.preview-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.preview-top h3 {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.preview-points {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.preview-subtitle {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.preview-description {
+  margin: 6px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+/* Рука игрока */
+.hand-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hand-cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hand-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  text-align: left;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--person);
+  background: var(--surface);
+  min-height: 92px;
+}
+
+.hand-card.type-discovery {
+  border-top-color: var(--discovery);
+}
+
+.hand-card.type-bridge {
+  border-top-color: var(--bridge);
+}
+
+.hand-card.is-selected {
+  border-color: var(--accent);
+  background: #eff6ff;
+  transform: translateY(-3px);
+}
+
+.hand-card-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.hand-card-points {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.hand-card-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.18;
+  margin: 0;
+}
+
+.hand-card-subtitle {
+  font-size: 0.7rem;
+  line-height: 1.15;
+  color: var(--muted);
+}
+
+.hand-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* Журнал связей */
+.link-log {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  max-height: 82vh;
+  overflow-y: auto;
+}
+
+.link-log h3 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+
+.link-log-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.link-log-entry {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 0.82rem;
+  background: #fafbfd;
+}
+
+.log-entry-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.log-entry-fact {
+  color: var(--text);
+  line-height: 1.3;
+  margin-top: 3px;
+}
+
+.log-neighbor {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Модальные окна */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal-card {
+  background: var(--surface);
+  border-radius: 14px;
+  max-width: 480px;
+  width: 100%;
+  padding: 18px;
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-header h3 {
+  margin: 0;
+}
+
+.modal-badge {
+  background: #dcfce7;
+  color: #15803d;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.fact-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fact-item {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.fact-item-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 0.86rem;
+  margin-bottom: 4px;
+}
+
+.fact-weight {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.fact-text {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.84rem;
+  margin: 0;
+}
+
+/* ShareModal & Encyclopedia */
 .share-stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -577,4 +659,125 @@
 .encyclopedia-list {
   max-height: 50vh;
   overflow-y: auto;
+}
+
+/* Планшеты */
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .link-log {
+    max-height: none;
+  }
+}
+
+/* Мобильные экраны */
+@media (max-width: 560px) {
+  .app-shell {
+    padding: 6px;
+    gap: 6px;
+  }
+
+  .top-bar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .brand h1 {
+    font-size: 0.95rem;
+  }
+
+  .hud-stats {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .stat-pill {
+    padding: 3px 6px;
+    font-size: 0.74rem;
+    gap: 4px;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .mode-controls {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+
+  .mode-controls button {
+    white-space: nowrap;
+    padding: 5px 9px;
+    font-size: 0.76rem;
+    flex-shrink: 0;
+  }
+
+  .board-wrapper {
+    padding: 6px;
+  }
+
+  .board-scroll-area {
+    height: 48dvh;
+    max-height: 48dvh;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+  }
+
+  .placed-card-badge {
+    display: none;
+  }
+
+  .placed-card-title {
+    font-size: 0.58rem;
+  }
+
+  .card-preview.is-empty {
+    display: none;
+  }
+
+  .card-preview {
+    padding: 8px 10px;
+  }
+
+  .hand-section {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    padding: 8px;
+    box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.18);
+  }
+
+  .hand-cards {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    scroll-snap-type: x proximity;
+    padding-bottom: 4px;
+  }
+
+  .hand-card {
+    flex: 0 0 138px;
+    min-height: 82px;
+    padding: 6px 8px;
+    scroll-snap-align: start;
+  }
+
+  .hand-card-title {
+    font-size: 0.78rem;
+  }
+
+  .hand-actions {
+    justify-content: space-between;
+  }
+
+  .hand-actions button {
+    flex: 1;
+    padding: 6px 8px;
+    font-size: 0.78rem;
+  }
 }
