@@ -119,19 +119,19 @@ export function App() {
               Завершить
             </button>
           )}
+                    <button
+            type="button"
+            className="secondary-btn"
+            onClick={() => setIsHelpOpen(true)}
+          >
+            ? Правила
+          </button>
           <button
             type="button"
             className="secondary-btn"
             onClick={() => setEncyclopediaOpen(true)}
           >
             Энциклопедия ({Object.keys(progress.discoveredFacts).length})
-          </button>
-          <button
-            type="button"
-            className="secondary-btn"
-            onClick={() => setIsHelpOpen(true)}
-          >
-            ? Правила
           </button>
         </div>
       </header>
