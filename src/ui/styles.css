@@ -143,12 +143,26 @@
     margin: 0 0 6px;
   }
   
+  /* 1. Защита от растягивания Grid-колонок шире экрана */
   .workspace {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 320px;
     gap: 12px;
     align-items: start;
   }
+
+  .play-column,
+  .board-wrapper,
+  .hand-section {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
   
   .play-column {
     display: flex;
@@ -476,10 +490,6 @@
   
   /* Mobile adaptation (375x667 and tablets) */
   @media (max-width: 900px) {
-    .workspace {
-      grid-template-columns: 1fr;
-    }
-  
     .link-log {
       max-height: none;
     }
