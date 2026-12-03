@@ -8,7 +8,7 @@ import { FactModal } from './components/FactModal';
 import { HandBar } from './components/HandBar';
 import { LinkLog } from './components/LinkLog';
 import { ShareModal } from './components/ShareModal';
-
+import { HelpModal } from './components/HelpModal';
 
 export function App() {
   const {
@@ -33,6 +33,7 @@ export function App() {
   } = useGameStore();
 
   const [isShareOpen, setIsShareOpen] = useState<boolean>(false);
+  const [isHelpOpen, setIsHelpOpen] = useState<boolean>(false);
 
   const todayUtc = new Date().toISOString().slice(0, 10);
   const isTodayDailyDone = Boolean(progress.dailyHistory[todayUtc]);
@@ -125,6 +126,13 @@ export function App() {
           >
             Энциклопедия ({Object.keys(progress.discoveredFacts).length})
           </button>
+          <button
+            type="button"
+            className="secondary-btn"
+            onClick={() => setIsHelpOpen(true)}
+          >
+            ? Правила
+          </button>
         </div>
       </header>
 
@@ -216,6 +224,8 @@ export function App() {
         deckIndex={deckIndex}
         onClose={() => setEncyclopediaOpen(false)}
       />
+
+      <HelpModal isOpen={isHelpOpen} onClose={() => setIsHelpOpen(false)} />
 
       <ShareModal
         isOpen={isShareOpen}
