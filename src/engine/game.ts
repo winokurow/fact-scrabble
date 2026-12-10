@@ -181,6 +181,9 @@ import {
   
     // Failed knowledge check: return card to hand, burn 1 life, reset streak
     if (matchedLinks.length === 0) {
+      const checkedNeighborIds = occupiedNeighbors
+      .map((cell) => cell.cardId)
+      .filter((id): id is string => id !== null);
       const nextLives = Math.max(0, state.lives - 1);
       const nextState: GameState = {
         ...state,
@@ -191,6 +194,7 @@ import {
       return {
         valid: false,
         reason: 'NO_VALID_LINKS',
+        checkedNeighborIds,
         matchedLinks: [],
         scoreDelta: 0,
         nextState,

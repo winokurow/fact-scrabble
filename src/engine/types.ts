@@ -121,6 +121,7 @@ export type PlaceCardRejectReason =
 export interface PlaceCardResult {
   readonly valid: boolean;
   readonly reason?: PlaceCardRejectReason;
+  readonly checkedNeighborIds?: readonly string[];
   readonly matchedLinks: readonly MatchedLink[];
   readonly scoreDelta: number;
   readonly nextState: GameState;

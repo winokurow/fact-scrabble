@@ -62,10 +62,15 @@ function createRandomSeed(deckId: string): string {
   return `${deckId}:std:${Date.now()}`;
 }
 
-function formatRejectMessage(reason?: PlaceCardRejectReason): string {
+function formatRejectMessage(reason?: PlaceCardRejectReason, neighborTitles: readonly string[]= []): string {
   switch (reason) {
-    case 'NO_VALID_LINKS':
-      return 'Связь не найдена! Карта возвращена в руку, потеряна 1 жизнь.';
+    case 'NO_VALID_LINKS': {
+      const neighborsPart =
+        neighborTitles.length > 0
+          ? `Нет общих связей с соседями: ${neighborTitles.join(', ')}.`
+          : 'Связь не найдена!';
+      return `${neighborsPart} Карта возвращена в руку, потеряна 1 жизнь.`;
+    }
     case 'NOT_ADJACENT':
       return 'Карту можно выложить только рядом с уже выложенной картой.';
     case 'CELL_OCCUPIED':
@@ -149,6 +154,9 @@ export const useGameStore = create<GameStoreState>((set, get) => {
 
       if (!result.valid) {
         const isDefeat = result.nextState.status === 'DEFEAT';
+        const neighborTitles = (result.checkedNeighborIds ?? []).map(
+          (id) => idx.cardsById.get(id)?.title ?? id,
+        );
         const nextProgress = isDefeat
           ? recordGameCompletion(progress, {
               mode: result.nextState.mode,
@@ -168,7 +176,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
             : getAdjacentEmptyCells(result.nextState.board),
           feedback: {
             type: 'error',
-            message: formatRejectMessage(result.reason),
+            message: formatRejectMessage(result.reason, neighborTitles),
           },
         });
         return;

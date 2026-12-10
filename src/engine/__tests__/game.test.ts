@@ -167,6 +167,7 @@ describe('game state machine', () => {
     const fail1 = placeCard(state, index, 'person_isolated', { x: 6, y: 5 });
     expect(fail1.valid).toBe(false);
     expect(fail1.reason).toBe('NO_VALID_LINKS');
+    expect(fail1.checkedNeighborIds).toEqual(['disc_photoelectric']);
     expect(fail1.nextState.lives).toBe(2);
     expect(fail1.nextState.hand).toContain('person_isolated');
     expect(getCell(fail1.nextState.board, { x: 6, y: 5 })?.cardId).toBeNull();
