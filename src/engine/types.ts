@@ -106,6 +106,7 @@ export interface GameState {
   readonly turn: number;
   readonly streak: number;
   readonly hintUsed: boolean;
+  readonly firstTurnShieldUsed: boolean;
   readonly status: GameStatus;
   readonly linkHistory: readonly LinkHistoryEntry[];
 }
@@ -122,6 +123,7 @@ export interface PlaceCardResult {
   readonly valid: boolean;
   readonly reason?: PlaceCardRejectReason;
   readonly checkedNeighborIds?: readonly string[];
+  readonly firstTurnProtected?: boolean;
   readonly matchedLinks: readonly MatchedLink[];
   readonly scoreDelta: number;
   readonly nextState: GameState;

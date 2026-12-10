@@ -98,6 +98,7 @@ import {
       turn: 0,
       streak: 0,
       hintUsed: false,
+      firstTurnShieldUsed: false,
       status: hand.length === 0 ? 'VICTORY' : 'IN_PROGRESS',
       linkHistory: [],
     };
@@ -184,17 +185,23 @@ import {
       const checkedNeighborIds = occupiedNeighbors
       .map((cell) => cell.cardId)
       .filter((id): id is string => id !== null);
-      const nextLives = Math.max(0, state.lives - 1);
+
+      const isShieldTriggered = state.turn === 0 && !state.firstTurnShieldUsed;
+      const nextLives = isShieldTriggered
+      ? state.lives
+      : Math.max(0, state.lives - 1);
       const nextState: GameState = {
         ...state,
         lives: nextLives,
         streak: 0,
+        firstTurnShieldUsed: state.firstTurnShieldUsed || isShieldTriggered,
         status: nextLives === 0 ? 'DEFEAT' : 'IN_PROGRESS',
       };
       return {
         valid: false,
         reason: 'NO_VALID_LINKS',
         checkedNeighborIds,
+        firstTurnProtected: isShieldTriggered,
         matchedLinks: [],
         scoreDelta: 0,
         nextState,

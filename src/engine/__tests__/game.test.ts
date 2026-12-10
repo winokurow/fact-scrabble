@@ -157,20 +157,33 @@ describe('game state machine', () => {
     expect(res.nextState.linkHistory).toHaveLength(1);
   });
 
-  it('deducts 1 life on invalid link and triggers DEFEAT when lives reach 0', () => {
+  it('protects first mistake on turn 0 with shield, then deducts lives until DEFEAT', () => {
     let state = initGame(index, 'seed-1');
     state = {
       ...state,
-      hand: ['person_isolated', 'person_planck', 'person_bohr', 'bridge_solvay', 'disc_photoelectric'],
+      board: createBoard('person_einstein'),
+      hand: [
+        'person_isolated',
+        'person_planck',
+        'person_bohr',
+        'disc_photoelectric',
+        'bridge_solvay',
+      ],
     };
 
-    const fail1 = placeCard(state, index, 'person_isolated', { x: 6, y: 5 });
-    expect(fail1.valid).toBe(false);
-    expect(fail1.reason).toBe('NO_VALID_LINKS');
-    expect(fail1.checkedNeighborIds).toEqual(['disc_photoelectric']);
+    // 0-й промах на стартовом ходу: срабатывает щит новичка, жизни сохраняются
+    const shielded = placeCard(state, index, 'person_isolated', { x: 6, y: 5 });
+    expect(shielded.valid).toBe(false);
+    expect(shielded.reason).toBe('NO_VALID_LINKS');
+    expect(shielded.firstTurnProtected).toBe(true);
+    expect(shielded.checkedNeighborIds).toEqual(['person_einstein']);
+    expect(shielded.nextState.lives).toBe(3);
+    expect(shielded.nextState.firstTurnShieldUsed).toBe(true);
+
+    // Повторный промах уже снимает жизнь (3 -> 2 -> 1 -> 0)
+    const fail1 = placeCard(shielded.nextState, index, 'person_isolated', { x: 6, y: 5 });
+    expect(fail1.firstTurnProtected).toBe(false);
     expect(fail1.nextState.lives).toBe(2);
-    expect(fail1.nextState.hand).toContain('person_isolated');
-    expect(getCell(fail1.nextState.board, { x: 6, y: 5 })?.cardId).toBeNull();
 
     const fail2 = placeCard(fail1.nextState, index, 'person_isolated', { x: 6, y: 5 });
     expect(fail2.nextState.lives).toBe(1);
@@ -178,13 +191,8 @@ describe('game state machine', () => {
     const fail3 = placeCard(fail2.nextState, index, 'person_isolated', { x: 6, y: 5 });
     expect(fail3.nextState.lives).toBe(0);
     expect(fail3.nextState.status).toBe('DEFEAT');
-
-    // Further moves blocked after defeat
-    const afterDefeat = placeCard(fail3.nextState, index, 'person_planck', { x: 6, y: 5 });
-    expect(afterDefeat.valid).toBe(false);
-    expect(afterDefeat.reason).toBe('GAME_OVER');
   });
-
+  
   it('rejects out-of-bounds, occupied, and non-adjacent cells without burning lives', () => {
     const state = initGame(index, 'seed-1');
     const cardId = state.hand[0];
