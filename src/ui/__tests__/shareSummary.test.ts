@@ -69,8 +69,8 @@ describe('shareSummary utility', () => {
     // Place discovery to the right (6, 5) and bridge below center (5, 6)
     const r1 = placeCard(state, index, 'disc_photoelectric', { x: 6, y: 5 });
     const r2 = placeCard(r1.nextState, index, 'bridge_solvay', { x: 5, y: 6 });
+    const grid = buildEmojiBoardGrid(r2.nextState.board, index);
 
-    const grid = buildEmojiBoardGrid(r2.nextState, index);
     expect(grid).toBe('⚛️🟩\n🟧⬜');
   });
 

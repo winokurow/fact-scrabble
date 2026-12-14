@@ -8,7 +8,7 @@ import {
   findLinkBetweenCards,
   makePairKey,
 } from '../graph';
-import type { Card, ComputedLinkRule, Deck } from '../types';
+import type { Card, CardType, ComputedLinkRule, Deck, ExplicitLinkType } from '../types';
 
 const physicsCards: Card[] = [
   {
@@ -182,7 +182,7 @@ describe('graph engine (data-driven)', () => {
     const cardA: Card = {
       id: 'river_nile',
       title: 'Нил',
-      type: 'water',
+      type: 'water' as CardType,
       basePoints: 3,
       rarity: 'common',
       description: 'Великая река Африки.',
@@ -191,7 +191,7 @@ describe('graph engine (data-driven)', () => {
     const cardB: Card = {
       id: 'sea_med',
       title: 'Средиземное море',
-      type: 'water',
+      type: 'water' as CardType,
       basePoints: 3,
       rarity: 'common',
       description: 'Межматериковое море.',
@@ -238,7 +238,7 @@ describe('graph engine (data-driven)', () => {
         {
           id: 'country_egypt',
           title: 'Египет',
-          type: 'country',
+          type: 'country' as CardType,
           basePoints: 2,
           rarity: 'common',
           description: 'Государство в Северной Африке.',
@@ -247,7 +247,7 @@ describe('graph engine (data-driven)', () => {
         {
           id: 'city_cairo',
           title: 'Каир',
-          type: 'city',
+          type: 'city' as CardType,
           basePoints: 2,
           rarity: 'common',
           description: 'Столица Египта.',
@@ -256,7 +256,7 @@ describe('graph engine (data-driven)', () => {
         {
           id: 'water_nile',
           title: 'Нил',
-          type: 'water',
+          type: 'water' as CardType,
           basePoints: 3,
           rarity: 'common',
           description: 'Река в Африке.',
@@ -267,7 +267,7 @@ describe('graph engine (data-driven)', () => {
         {
           source: 'city_cairo',
           target: 'country_egypt',
-          type: 'capital_of',
+          type: 'capital_of' as ExplicitLinkType,
           weight: 2.0,
           fact: 'Каир — столица Египта.',
         },

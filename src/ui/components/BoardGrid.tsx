@@ -86,19 +86,18 @@ export function BoardGrid({
               const isHint =
                 hintPos !== null && hintPos.x === cell.x && hintPos.y === cell.y;
               const isLatest =
-                latestPos !== null &&
-                latestPos.x === cell.x &&
-                latestPos.y === cell.y;
+                latestPos !== null && latestPos.x === cell.x && latestPos.y === cell.y;
 
               return (
                 <BoardCell
                   key={key}
                   cell={cell}
                   card={card}
-                  isAvailableTarget={targetKeys.has(key)}
-                  isHintTarget={isHint}
-                  isLatestMove={isLatest}
-                  onCellClick={(x, y) => onCellClick({ x, y })}
+                  cardTypeConfig={card ? deckIndex.cardTypes[card.type] : undefined}
+                  isAvailable={targetKeys.has(key)}
+                  isHint={isHint}
+                  isLatest={isLatest}
+                  onClick={onCellClick}
                 />
               );
             }),

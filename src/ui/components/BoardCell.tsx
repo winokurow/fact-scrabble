@@ -1,43 +1,46 @@
-import type { BoardCell as BoardCellModel, BonusCellType, Card } from '../../engine/types';
+import type {
+  BonusCellType,
+  BoardCell as BoardCellModel,
+  Card,
+  CardTypeConfig,
+  Position,
+} from '../../engine/types';
 
 interface BoardCellProps {
   readonly cell: BoardCellModel;
-  readonly card: Card | undefined;
-  readonly isAvailableTarget: boolean;
-  readonly isHintTarget: boolean;
-  readonly isLatestMove: boolean;
-  readonly onCellClick: (x: number, y: number) => void;
+  readonly card?: Card;
+  readonly cardTypeConfig?: CardTypeConfig;
+  readonly isAvailable: boolean;
+  readonly isHint: boolean;
+  readonly isLatest: boolean;
+  readonly onClick: (pos: Position) => void;
 }
 
-const BONUS_LABELS: Readonly<Record<BonusCellType, string>> = {
-  NORMAL: '',
-  START: 'СТАРТ',
+const BONUS_LABELS: Readonly<Partial<Record<BonusCellType, string>>> = {
   DOUBLE_LINK: '×2 СВЯЗЬ',
   DOUBLE_TURN: '×2 ХОД',
   BONUS_POINTS: '+5',
 };
 
-const TYPE_BADGES: Readonly<Record<Card['type'], string>> = {
-  person: 'Лауреат',
-  discovery: 'Открытие',
-  bridge: 'Мост',
-};
-
 export function BoardCell({
   cell,
   card,
-  isAvailableTarget,
-  isHintTarget,
-  isLatestMove,
-  onCellClick,
+  cardTypeConfig,
+  isAvailable,
+  isHint,
+  isLatest,
+  onClick,
 }: BoardCellProps) {
+  const bonusLabel = cell.bonus ? (BONUS_LABELS[cell.bonus] ?? null) : null;
+  const hasBonusClass =
+    cell.bonus && cell.bonus !== 'NORMAL' && cell.bonus !== 'START';
+
   const classNames = [
     'board-cell',
-    `bonus-${cell.bonus.toLowerCase()}`,
-    card ? 'is-occupied' : 'is-empty',
-    isAvailableTarget ? 'is-target' : '',
-    isHintTarget ? 'is-hint' : '',
-    isLatestMove ? 'is-latest' : '',
+    hasBonusClass ? `bonus-${cell.bonus.toLowerCase()}` : '',
+    isAvailable ? 'is-target' : '',
+    isHint ? 'is-hint' : '',
+    isLatest ? 'is-latest' : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -46,11 +49,13 @@ export function BoardCell({
     <button
       type="button"
       className={classNames}
-      onClick={() => onCellClick(cell.x, cell.y)}
+      onClick={() => onClick({ x: cell.x, y: cell.y })}
       aria-label={
         card
-          ? `Клетка (${cell.x + 1}, ${cell.y + 1}): ${card.title}`
-          : `Пустая клетка (${cell.x + 1}, ${cell.y + 1})`
+          ? `${card.title} (${cardTypeConfig?.label ?? card.type})`
+          : bonusLabel
+            ? `Бонусная клетка ${bonusLabel}`
+            : `Клетка ${cell.x + 1}:${cell.y + 1}`
       }
     >
       {card ? (

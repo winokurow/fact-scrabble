@@ -99,12 +99,14 @@ function findSharedValue(
   return null;
 }
 
+export type CardLinkMatch = Omit<MatchedLink, 'neighborCardId' | 'neighborPos'>;
+
 export function evaluateComputedLink(
   cardA: Card,
   cardB: Card,
   rules: readonly ComputedLinkRule[],
-): Omit<MatchedLink, 'neighborCardId'> | null {
-  let bestMatch: Omit<MatchedLink, 'neighborCardId'> | null = null;
+): CardLinkMatch | null {
+  let bestMatch: CardLinkMatch | null = null;
 
   for (const rule of rules) {
     if (!isPairAllowed(cardA.type, cardB.type, rule.allowedTypePairs)) {
@@ -130,7 +132,7 @@ export function findLinkBetweenCards(
   index: DeckIndex,
   cardIdA: string,
   cardIdB: string,
-): MatchedLink | null {
+): Omit<MatchedLink, 'neighborPos'> | null {
   if (cardIdA === cardIdB) return null;
 
   const explicit = index.explicitEdgesByPair.get(makePairKey(cardIdA, cardIdB));

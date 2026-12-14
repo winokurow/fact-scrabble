@@ -1,10 +1,10 @@
 import type { DeckIndex } from '../../engine/graph';
-import type { Card } from '../../engine/types';
 
 interface HandBarProps {
   readonly handIds: readonly string[];
   readonly deckIndex: DeckIndex;
   readonly selectedCardId: string | null;
+  readonly lives: number;
   readonly disabled: boolean;
   readonly canSwap: boolean;
   readonly canHint: boolean;
@@ -13,16 +13,11 @@ interface HandBarProps {
   readonly onUseHint: () => void;
 }
 
-const TYPE_LABELS: Readonly<Record<Card['type'], string>> = {
-  person: 'Лауреат',
-  discovery: 'Открытие',
-  bridge: 'Мост',
-};
-const typeCfg = deckIndex.cardTypes[card.type];
 export function HandBar({
   handIds,
   deckIndex,
   selectedCardId,
+  lives,
   disabled,
   canSwap,
   canHint,
@@ -30,13 +25,17 @@ export function HandBar({
   onSwapCard,
   onUseHint,
 }: HandBarProps) {
+  const isLastLife = !disabled && lives === 1;
+  const highlightSwap = isLastLife && canSwap;
+
   return (
-    <section className="hand-section" aria-label="Рука игрока">
+    <section className="hand-section" aria-label="Карты в руке">
       <div className="hand-cards">
-        {handIds.map((cardId) => {
-          const card = deckIndex.cardsById.get(cardId);
+        {handIds.map((id) => {
+          const card = deckIndex.cardsById.get(id);
           if (!card) return null;
-          const isSelected = selectedCardId === card.id;
+          const isSelected = id === selectedCardId;
+          const typeCfg = deckIndex.cardTypes[card.type];
 
           return (
             <button
@@ -61,19 +60,25 @@ export function HandBar({
         })}
       </div>
 
+      {isLastLife && (
+        <div className="hand-last-life-tip" role="status">
+          Осталась <strong>1 жизнь ♥</strong> — если не уверены в связи, безопаснее обменять карту.
+        </div>
+      )}
+
       <div className="hand-actions">
         <button
           type="button"
-          className="action-btn"
-          disabled={disabled || !selectedCardId || !canSwap}
+          className={`secondary-btn${highlightSwap ? ' is-swap-recommended' : ''}`}
+          disabled={disabled || !canSwap}
           onClick={onSwapCard}
         >
           Обменять карту (−3)
         </button>
         <button
           type="button"
-          className="action-btn"
-          disabled={disabled || !selectedCardId || !canHint}
+          className="secondary-btn"
+          disabled={disabled || !canHint}
           onClick={onUseHint}
         >
           Подсказка (−5)

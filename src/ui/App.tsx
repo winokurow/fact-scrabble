@@ -194,12 +194,18 @@ export function App() {
           onCellClick={placeSelectedCard}
         />
 
-          <CardPreview card={selectedCard} />
+          <CardPreview
+            card={selectedCard}
+            cardTypeConfig={
+              selectedCard ? deckIndex.cardTypes[selectedCard.type] : undefined
+            }
+          />
 
-          <HandBar
+        <HandBar
             handIds={game.hand}
             deckIndex={deckIndex}
             selectedCardId={selectedCardId}
+            lives={game.lives}
             disabled={isGameOver}
             canSwap={game.drawPile.length > 0}
             canHint={!game.hintUsed}

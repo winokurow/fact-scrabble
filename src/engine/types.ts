@@ -1,4 +1,6 @@
-export type CardType = 'person' | 'discovery' | 'bridge';
+export type CardType = string;
+export type ExplicitLinkType = string;
+export type ComputedLinkType = string;
 export type CardRarity = 'common' | 'uncommon' | 'rare';
 
 export type BonusCellType =
@@ -7,18 +9,6 @@ export type BonusCellType =
   | 'DOUBLE_LINK'
   | 'DOUBLE_TURN'
   | 'BONUS_POINTS';
-
-export type ExplicitLinkType =
-  | 'discovery'
-  | 'mentor_student'
-  | 'co_laureate'
-  | 'institution'
-  | 'influence';
-
-export type ComputedLinkType =
-  | 'same_country'
-  | 'same_field'
-  | 'same_year';
 
 export interface Position {
   readonly x: number;

@@ -3,8 +3,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020';
 import {
-  evaluateComputedLink, DEFAULT_CARD_TYPES
+  evaluateComputedLink, DEFAULT_COMPUTED_RULES
 } from '../src/engine/graph';
+
+
 import type { Card, Deck, Edge } from '../src/engine/types';
 
 export type { Card, Deck, Edge };
