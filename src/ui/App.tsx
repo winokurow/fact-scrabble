@@ -200,6 +200,7 @@ export function App() {
             handIds={game.hand}
             deckIndex={deckIndex}
             selectedCardId={selectedCardId}
+            lives={game.lives}
             disabled={isGameOver}
             canSwap={game.drawPile.length > 0}
             canHint={!game.hintUsed}

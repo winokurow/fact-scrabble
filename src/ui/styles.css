@@ -661,6 +661,35 @@ button:disabled {
   overflow-y: auto;
 }
 
+.hand-last-life-tip {
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.secondary-btn.is-swap-recommended {
+  background: #fef3c7;
+  border: 2px solid #d97706;
+  color: #92400e;
+  font-weight: 700;
+  animation: swap-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes swap-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(217, 119, 6, 0);
+  }
+}
+
 /* Планшеты */
 @media (max-width: 900px) {
   .workspace {
