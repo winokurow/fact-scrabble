@@ -64,7 +64,7 @@ export function App() {
       <header className="top-bar">
         <div className="brand">
           <h1>Фактологический Скраббл</h1>
-          <span className="deck-badge">Физика: Нобель</span>
+          <span className="deck-badge">{deckIndex.deckTitle}</span>
         </div>
 
         <div className="hud-stats">

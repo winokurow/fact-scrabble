@@ -1,4 +1,5 @@
 import type { Card } from '../../engine/types';
+import type { CardTypeConfig } from '../App';
 
 interface CardPreviewProps {
   readonly card: Card | null;
@@ -13,7 +14,7 @@ const RARITY_LABELS: Readonly<Record<Card['rarity'], string>> = {
 export function CardPreview({ card }: CardPreviewProps) {
   if (!card) {
     return (
-      <aside className="card-preview is-empty">
+      <aside className="card-preview is-empty" style={{ ['--card-color' as string]: cardTypeConfig?.color ?? '#475569' }}>
         <p className="muted">
           Выберите карту в руке, чтобы посмотреть её описание и базовую ценность.
         </p>

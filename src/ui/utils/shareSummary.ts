@@ -1,12 +1,6 @@
 import { BOARD_CENTER, BOARD_SIZE } from '../../engine/board';
 import type { DeckIndex } from '../../engine/graph';
-import type { CardType, GameState } from '../../engine/types';
-
-const TYPE_EMOJI: Readonly<Record<CardType, string>> = {
-  person: '🟦',    // Лауреат
-  discovery: '🟩', // Открытие
-  bridge: '🟧',    // Мост (институт/событие)
-};
+import type { GameState } from '../../engine/types';
 
 const EMPTY_CELL_EMOJI = '⬜';
 const START_CENTER_EMOJI = '⚛️';
@@ -19,6 +13,8 @@ export function buildEmojiBoardGrid(
   game: GameState,
   deckIndex: DeckIndex,
 ): string {
+  const card = deckIndex.cardsById.get(cardId);
+  rowStr += card ? (deckIndex.cardTypes[card.type]?.emoji ?? '🟨') : '🟨';
   let minX = BOARD_SIZE;
   let maxX = -1;
   let minY = BOARD_SIZE;
@@ -66,6 +62,9 @@ export function buildShareSummary(
   game: GameState,
   deckIndex: DeckIndex,
 ): string {
+  const legendItems = Object.values(deckIndex.cardTypes)
+  .map((cfg) => `${cfg.emoji} ${cfg.label.toLowerCase()}`)
+  .join(' · ');
   const modeLabel =
     game.mode === 'daily'
       ? `Челлендж дня (${game.seed.split(':')[1] ?? 'UTC'})`
@@ -89,6 +88,6 @@ export function buildShareSummary(
     '',
     emojiGrid,
     '',
-    '⚛️ старт · 🟦 лауреат · 🟩 открытие · 🟧 мост',
+    `⚛️ старт · ${legendItems}`
   ].join('\n');
 }

@@ -1,11 +1,51 @@
 {
-  "meta": {
-    "id": "nobel-physics",
-    "title": "Нобелевские лауреаты по физике",
-    "description": "Тематическая колода из 60 карт: 30 лауреатов, 17 открытий и 13 научных центров-мостов.",
-    "version": "1.0.0",
-    "language": "ru"
+"meta": {
+  "id": "nobel-physics",
+  "title": "Физика: Нобель",
+  "description": "Нобелевские лауреаты по физике, их открытия и научные школы.",
+  "version": "1.1.0",
+  "language": "ru",
+  "cardTypes": {
+    "person": { "label": "Лауреат", "color": "#1d4ed8", "emoji": "🟦" },
+    "discovery": { "label": "Открытие", "color": "#047857", "emoji": "🟩" },
+    "bridge": { "label": "Мост", "color": "#b45309", "emoji": "🟧" }
   },
+  "linkTypes": {
+    "discovery": "Открытие",
+    "mentor_student": "Учитель и ученик",
+    "co_laureate": "Совместная премия",
+    "institution": "Институт / событие",
+    "influence": "Научное влияние"
+  },
+  "computedRules": [
+    {
+      "id": "same_year",
+      "attribute": "year",
+      "weight": 1.5,
+      "label": "Один год",
+      "factTemplate": "Связаны одним годом: {value}."
+    },
+    {
+      "id": "same_country",
+      "attribute": "countries",
+      "weight": 1.2,
+      "label": "Общая страна",
+      "factTemplate": "Общая страна: {value}.",
+      "allowedTypePairs": [
+        ["person", "person"],
+        ["person", "bridge"],
+        ["bridge", "bridge"]
+      ]
+    },
+    {
+      "id": "same_field",
+      "attribute": "fields",
+      "weight": 1.0,
+      "label": "Общая область",
+      "factTemplate": "Общая область физики: {value}."
+    }
+  ]
+},
   "cards": [
     {
       "id": "person_roentgen",

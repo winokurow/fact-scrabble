@@ -279,7 +279,7 @@ button:disabled {
   min-height: 0;
   border-radius: 4px;
   background: #ffffff;
-  border-top: 3px solid var(--person);
+  border-top: 3px solid var(--card-color, var(--person));
   padding: 2px;
   display: flex;
   flex-direction: column;
@@ -334,7 +334,7 @@ button:disabled {
 .card-preview {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--person);
+  border-left: 4px solid var(--card-color, var(--person));
   border-radius: 10px;
   padding: 10px 12px;
 }
@@ -404,7 +404,7 @@ button:disabled {
   padding: 8px;
   border-radius: 10px;
   border: 1px solid var(--border);
-  border-top: 4px solid var(--person);
+  border-top: 4px solid var(--card-color, var(--person));
   background: var(--surface);
   min-height: 92px;
 }

@@ -1,234 +1,209 @@
 import type {
-    Card,
-    ComputedLinkType,
-    Deck,
-    Edge,
-    ExplicitLinkType,
-    MatchedLink,
-    Position,
-  } from './types';
-  
-  export interface ResolvedLink {
-    readonly linkType: ExplicitLinkType | ComputedLinkType;
-    readonly source: 'explicit' | 'computed';
-    readonly weight: number;
-    readonly fact: string;
+  Card,
+  CardTypeConfig,
+  ComputedLinkRule,
+  Deck,
+  Edge,
+  MatchedLink,
+} from './types';
+
+export const DEFAULT_CARD_TYPES: Readonly<Record<string, CardTypeConfig>> = {
+  person: { label: 'Лауреат', color: '#1d4ed8', emoji: '🟦' },
+  discovery: { label: 'Открытие', color: '#047857', emoji: '🟩' },
+  bridge: { label: 'Мост', color: '#b45309', emoji: '🟧' },
+};
+
+export const DEFAULT_LINK_TYPES: Readonly<Record<string, string>> = {
+  discovery: 'Открытие',
+  mentor_student: 'Учитель и ученик',
+  co_laureate: 'Совместная премия',
+  institution: 'Общий институт / событие',
+  influence: 'Научное влияние',
+};
+
+export const DEFAULT_COMPUTED_RULES: readonly ComputedLinkRule[] = [
+  {
+    id: 'same_year',
+    attribute: 'year',
+    weight: 1.5,
+    label: 'Один год',
+    factTemplate: 'Связаны одним годом: {value}.',
+  },
+  {
+    id: 'same_country',
+    attribute: 'countries',
+    weight: 1.2,
+    label: 'Общая страна',
+    factTemplate: 'Общая страна: {value}.',
+    allowedTypePairs: [
+      ['person', 'person'],
+      ['person', 'bridge'],
+      ['bridge', 'bridge'],
+    ],
+  },
+  {
+    id: 'same_field',
+    attribute: 'fields',
+    weight: 1.0,
+    label: 'Общая область',
+    factTemplate: 'Общая область: {value}.',
+  },
+];
+
+export interface DeckIndex {
+  readonly deckId: string;
+  readonly deckTitle: string;
+  readonly cardsById: ReadonlyMap<string, Card>;
+  readonly explicitEdgesByPair: ReadonlyMap<string, Edge>;
+  readonly adjacency: ReadonlyMap<string, ReadonlySet<string>>;
+  readonly cardTypes: Readonly<Record<string, CardTypeConfig>>;
+  readonly linkTypes: Readonly<Record<string, string>>;
+  readonly computedRules: readonly ComputedLinkRule[];
+}
+
+export function makePairKey(idA: string, idB: string): string {
+  return idA < idB ? `${idA}::${idB}` : `${idB}::${idA}`;
+}
+
+function isPairAllowed(
+  typeA: string,
+  typeB: string,
+  allowedPairs?: ReadonlyArray<readonly [string, string]>,
+): boolean {
+  if (!allowedPairs || allowedPairs.length === 0) return true;
+  return allowedPairs.some(
+    ([t1, t2]) =>
+      (typeA === t1 && typeB === t2) || (typeA === t2 && typeB === t1),
+  );
+}
+
+function findSharedValue(
+  a: Card,
+  b: Card,
+  attribute: string,
+): string | null {
+  const valA = a.attributes[attribute];
+  const valB = b.attributes[attribute];
+  if (valA == null || valB == null) return null;
+
+  if (Array.isArray(valA) && Array.isArray(valB)) {
+    const setA = new Set(valA);
+    const shared = valB.find((item) => setA.has(item));
+    return shared !== undefined ? String(shared) : null;
   }
-  
-  export interface DeckIndex {
-    readonly deckId: string;
-    readonly cardsById: ReadonlyMap<string, Card>;
-    readonly explicitEdgesByPair: ReadonlyMap<string, Edge>;
-    readonly explicitNeighbors: ReadonlyMap<string, ReadonlySet<string>>;
-    readonly allNeighbors: ReadonlyMap<string, ReadonlySet<string>>;
+
+  if (!Array.isArray(valA) && !Array.isArray(valB) && valA === valB) {
+    return String(valA);
   }
-  
-  const COMPUTED_WEIGHTS: Readonly<Record<ComputedLinkType, number>> = {
-    same_year: 1.5,
-    same_field: 1.0,
-    same_country: 1.0,
-  };
-  
-  const LINK_SOURCE_PRIORITY: Readonly<Record<'explicit' | ComputedLinkType, number>> = {
-    explicit: 4,
-    same_year: 3,
-    same_field: 2,
-    same_country: 1,
-  };
-  
-  function makePairKey(idA: string, idB: string): string {
-    return idA < idB ? `${idA}::${idB}` : `${idB}::${idA}`;
-  }
-  
-  function findFirstIntersection(
-    a?: readonly string[],
-    b?: readonly string[],
-  ): string | null {
-    if (!a || !b || a.length === 0 || b.length === 0) return null;
-    const setB = new Set(b);
-    for (const item of a) {
-      if (setB.has(item)) {
-        return item;
-      }
+
+  return null;
+}
+
+export function evaluateComputedLink(
+  cardA: Card,
+  cardB: Card,
+  rules: readonly ComputedLinkRule[],
+): Omit<MatchedLink, 'neighborCardId'> | null {
+  let bestMatch: Omit<MatchedLink, 'neighborCardId'> | null = null;
+
+  for (const rule of rules) {
+    if (!isPairAllowed(cardA.type, cardB.type, rule.allowedTypePairs)) {
+      continue;
     }
-    return null;
-  }
-  
-  function isCountryLinkAllowed(cardA: Card, cardB: Card): boolean {
-    return (
-      (cardA.type === 'person' && (cardB.type === 'person' || cardB.type === 'bridge')) ||
-      (cardB.type === 'person' && cardA.type === 'bridge')
-    );
-  }
-  
-  /**
-   * Evaluates all attribute-based (computed) links between two distinct cards.
-   */
-  export function getComputedLinks(cardA: Card, cardB: Card): ResolvedLink[] {
-    if (cardA.id === cardB.id) return [];
-  
-    const links: ResolvedLink[] = [];
-    const attrA = cardA.attributes;
-    const attrB = cardB.attributes;
-  
-    // 1. same_year
-    if (attrA.year != null && attrB.year != null && attrA.year === attrB.year) {
-      links.push({
-        linkType: 'same_year',
+    const shared = findSharedValue(cardA, cardB, rule.attribute);
+    if (shared === null) continue;
+
+    if (!bestMatch || rule.weight > bestMatch.weight) {
+      bestMatch = {
+        linkType: rule.id,
+        weight: rule.weight,
         source: 'computed',
-        weight: COMPUTED_WEIGHTS.same_year,
-        fact: `Оба события/премии относятся к ${attrA.year} году.`,
-      });
+        fact: rule.factTemplate.replace('{value}', shared),
+      };
     }
-  
-    // 2. same_field
-    const commonField = findFirstIntersection(attrA.fields, attrB.fields);
-    if (commonField !== null) {
-      links.push({
-        linkType: 'same_field',
-        source: 'computed',
-        weight: COMPUTED_WEIGHTS.same_field,
-        fact: `Общая область физики: ${commonField}.`,
-      });
-    }
-  
-    // 3. same_country (only person-person or person-bridge)
-    if (isCountryLinkAllowed(cardA, cardB)) {
-      const commonCountry = findFirstIntersection(attrA.countries, attrB.countries);
-      if (commonCountry !== null) {
-        links.push({
-          linkType: 'same_country',
-          source: 'computed',
-          weight: COMPUTED_WEIGHTS.same_country,
-          fact: `Связаны с одной страной: ${commonCountry}.`,
-        });
-      }
-    }
-  
-    return links;
   }
-  
-  function getLinkPriority(link: ResolvedLink): number {
-    if (link.source === 'explicit') {
-      return LINK_SOURCE_PRIORITY.explicit;
-    }
-    return LINK_SOURCE_PRIORITY[link.linkType as ComputedLinkType];
-  }
-  
-  function isBetterLink(candidate: ResolvedLink, current: ResolvedLink): boolean {
-    if (candidate.weight !== current.weight) {
-      return candidate.weight > current.weight;
-    }
-    return getLinkPriority(candidate) > getLinkPriority(current);
-  }
-  
-  /**
-   * Resolves the single strongest link between `cardA` and `cardB` (explicit + computed),
-   * applying weight comparison and tie-breaking priority:
-   * explicit > same_year > same_field > same_country.
-   */
-  export function resolveBestLink(
-    index: DeckIndex,
-    cardA: Card,
-    cardB: Card,
-  ): ResolvedLink | null {
-    if (cardA.id === cardB.id) return null;
-  
-    const candidates: ResolvedLink[] = [];
-  
-    const explicitEdge = index.explicitEdgesByPair.get(makePairKey(cardA.id, cardB.id));
-    if (explicitEdge) {
-      candidates.push({
-        linkType: explicitEdge.type,
-        source: 'explicit',
-        weight: explicitEdge.weight,
-        fact: explicitEdge.fact,
-      });
-    }
-  
-    candidates.push(...getComputedLinks(cardA, cardB));
-  
-    if (candidates.length === 0) {
-      return null;
-    }
-  
-    let best = candidates[0];
-    for (let i = 1; i < candidates.length; i++) {
-      if (isBetterLink(candidates[i], best)) {
-        best = candidates[i];
-      }
-    }
-    return best;
-  }
-  
-  /**
-   * Convenience wrapper for board move resolution by card IDs and neighbor coordinates.
-   */
-  export function resolveBestLinkById(
-    index: DeckIndex,
-    placedCardId: string,
-    neighborCardId: string,
-    neighborPos: Position,
-  ): MatchedLink | null {
-    const cardA = index.cardsById.get(placedCardId);
-    const cardB = index.cardsById.get(neighborCardId);
-    if (!cardA || !cardB) return null;
-  
-    const resolved = resolveBestLink(index, cardA, cardB);
-    if (!resolved) return null;
-  
+
+  return bestMatch;
+}
+
+export function findLinkBetweenCards(
+  index: DeckIndex,
+  cardIdA: string,
+  cardIdB: string,
+): MatchedLink | null {
+  if (cardIdA === cardIdB) return null;
+
+  const explicit = index.explicitEdgesByPair.get(makePairKey(cardIdA, cardIdB));
+  if (explicit) {
     return {
-      neighborCardId,
-      neighborPos,
-      linkType: resolved.linkType,
-      source: resolved.source,
-      weight: resolved.weight,
-      fact: resolved.fact,
+      neighborCardId: cardIdB,
+      linkType: explicit.type,
+      weight: explicit.weight,
+      source: 'explicit',
+      fact: explicit.fact,
     };
   }
-  
-  /**
-   * Builds O(1) lookup structures for cards, explicit edges, and full graph adjacency.
-   */
-  export function buildDeckIndex(deck: Deck): DeckIndex {
-    const cardsById = new Map<string, Card>();
-    const explicitNeighbors = new Map<string, Set<string>>();
-    const allNeighbors = new Map<string, Set<string>>();
-  
-    for (const card of deck.cards) {
-      cardsById.set(card.id, card);
-      explicitNeighbors.set(card.id, new Set<string>());
-      allNeighbors.set(card.id, new Set<string>());
-    }
-  
-    const explicitEdgesByPair = new Map<string, Edge>();
-    for (const edge of deck.edges) {
-      if (edge.source === edge.target) continue;
-      if (!cardsById.has(edge.source) || !cardsById.has(edge.target)) continue;
-  
-      const key = makePairKey(edge.source, edge.target);
+
+  const cardA = index.cardsById.get(cardIdA);
+  const cardB = index.cardsById.get(cardIdB);
+  if (!cardA || !cardB) return null;
+
+  const computed = evaluateComputedLink(cardA, cardB, index.computedRules);
+  if (!computed) return null;
+
+  return {
+    neighborCardId: cardIdB,
+    ...computed,
+  };
+}
+
+export function buildDeckIndex(deck: Deck): DeckIndex {
+  const cardsById = new Map<string, Card>();
+  const adj = new Map<string, Set<string>>();
+  const explicitEdgesByPair = new Map<string, Edge>();
+
+  const cardTypes = deck.meta.cardTypes ?? DEFAULT_CARD_TYPES;
+  const linkTypes = deck.meta.linkTypes ?? DEFAULT_LINK_TYPES;
+  const computedRules = deck.meta.computedRules ?? DEFAULT_COMPUTED_RULES;
+
+  for (const card of deck.cards) {
+    cardsById.set(card.id, card);
+    adj.set(card.id, new Set());
+  }
+
+  for (const edge of deck.edges) {
+    if (edge.source === edge.target) continue;
+    if (!cardsById.has(edge.source) || !cardsById.has(edge.target)) continue;
+    const key = makePairKey(edge.source, edge.target);
+    if (!explicitEdgesByPair.has(key)) {
       explicitEdgesByPair.set(key, edge);
-      explicitNeighbors.get(edge.source)?.add(edge.target);
-      explicitNeighbors.get(edge.target)?.add(edge.source);
     }
-  
-    for (let i = 0; i < deck.cards.length; i++) {
-      for (let j = i + 1; j < deck.cards.length; j++) {
-        const a = deck.cards[i];
-        const b = deck.cards[j];
-        const isExplicit = explicitNeighbors.get(a.id)?.has(b.id) ?? false;
-        if (isExplicit || getComputedLinks(a, b).length > 0) {
-          allNeighbors.get(a.id)?.add(b.id);
-          allNeighbors.get(b.id)?.add(a.id);
-        }
+  }
+
+  const cards = Array.from(cardsById.values());
+  for (let i = 0; i < cards.length; i++) {
+    for (let j = i + 1; j < cards.length; j++) {
+      const a = cards[i];
+      const b = cards[j];
+      const hasExplicit = explicitEdgesByPair.has(makePairKey(a.id, b.id));
+      const hasComputed =
+        !hasExplicit && evaluateComputedLink(a, b, computedRules) !== null;
+
+      if (hasExplicit || hasComputed) {
+        adj.get(a.id)?.add(b.id);
+        adj.get(b.id)?.add(a.id);
       }
     }
-  
-    return {
-      deckId: deck.meta.id,
-      cardsById,
-      explicitEdgesByPair,
-      explicitNeighbors,
-      allNeighbors,
-    };
   }
+
+  return {
+    deckId: deck.meta.id,
+    deckTitle: deck.meta.title,
+    cardsById,
+    explicitEdgesByPair,
+    adjacency: adj,
+    cardTypes,
+    linkTypes,
+    computedRules,
+  };
+}

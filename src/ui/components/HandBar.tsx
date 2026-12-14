@@ -18,7 +18,7 @@ const TYPE_LABELS: Readonly<Record<Card['type'], string>> = {
   discovery: 'Открытие',
   bridge: 'Мост',
 };
-
+const typeCfg = deckIndex.cardTypes[card.type];
 export function HandBar({
   handIds,
   deckIndex,
@@ -40,17 +40,16 @@ export function HandBar({
 
           return (
             <button
-              key={card.id}
+              key={id}
               type="button"
               disabled={disabled}
-              onClick={() => onSelectCard(card.id)}
-              className={`hand-card type-${card.type} rarity-${card.rarity} ${
-                isSelected ? 'is-selected' : ''
-              }`}
+              className={`hand-card${isSelected ? ' is-selected' : ''}`}
+              style={{ ['--card-color' as string]: typeCfg?.color ?? '#475569' }}
+              onClick={() => onSelectCard(id)}
               aria-pressed={isSelected}
             >
               <div className="hand-card-header">
-                <span className="hand-card-type">{TYPE_LABELS[card.type]}</span>
+                <span>{typeCfg?.label ?? card.type}</span>
                 <span className="hand-card-points">+{card.basePoints}</span>
               </div>
               <div className="hand-card-title">{card.title}</div>

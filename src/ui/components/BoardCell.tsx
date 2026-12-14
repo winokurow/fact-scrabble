@@ -54,15 +54,18 @@ export function BoardCell({
       }
     >
       {card ? (
-        <div className={`placed-card type-${card.type}`}>
-          <span className="placed-card-badge">{TYPE_BADGES[card.type]}</span>
+        <div
+          className="placed-card"
+          style={{ ['--card-color' as string]: cardTypeConfig?.color ?? '#475569' }}
+        >
+          <span className="placed-card-badge">
+            {cardTypeConfig?.label ?? card.type}
+          </span>
           <span className="placed-card-title">{card.title}</span>
           <span className="placed-card-points">{card.basePoints}</span>
         </div>
       ) : (
-        <span className="cell-bonus-label">
-          {isHintTarget ? '★' : BONUS_LABELS[cell.bonus]}
-        </span>
+        bonusLabel && <span className="cell-bonus-label">{bonusLabel}</span>
       )}
     </button>
   );
