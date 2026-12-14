@@ -2,6 +2,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020';
+import {
+  evaluateComputedLink, DEFAULT_COMPUTED_RULES
+} from '../src/engine/graph';
+
+
+import type { Card, Deck, Edge } from '../src/engine/types';
+
+export type { Card, Deck, Edge };
 
 export type CardType = 'person' | 'discovery' | 'bridge';
 export type CardRarity = 'common' | 'uncommon' | 'rare';
@@ -18,36 +26,6 @@ export interface CardAttributes {
   fields?: string[];
 }
 
-export interface Card {
-  id: string;
-  title: string;
-  subtitle?: string;
-  type: CardType;
-  basePoints: number;
-  rarity: CardRarity;
-  description: string;
-  attributes: CardAttributes;
-}
-
-export interface Edge {
-  source: string;
-  target: string;
-  type: ExplicitLinkType;
-  weight: number;
-  fact: string;
-}
-
-export interface Deck {
-  meta: {
-    id: string;
-    title: string;
-    description?: string;
-    version: string;
-    language: 'ru' | 'en' | 'de';
-  };
-  cards: Card[];
-  edges: Edge[];
-}
 
 export type IssueCode =
   | 'schema-invalid'
@@ -165,34 +143,6 @@ function shuffle<T>(items: readonly T[], rng: () => number): T[] {
   return arr;
 }
 
-function hasIntersection(a?: readonly string[], b?: readonly string[]): boolean {
-  if (!a || !b || a.length === 0 || b.length === 0) return false;
-  const setA = new Set(a);
-  return b.some((item) => setA.has(item));
-}
-
-function hasComputedLink(a: Card, b: Card): boolean {
-  const aa = a.attributes;
-  const ba = b.attributes;
-
-  if (aa.year != null && ba.year != null && aa.year === ba.year) {
-    return true;
-  }
-
-  if (hasIntersection(aa.fields, ba.fields)) {
-    return true;
-  }
-
-  const countryPairAllowed =
-    (a.type === 'person' && (b.type === 'person' || b.type === 'bridge')) ||
-    (b.type === 'person' && a.type === 'bridge');
-  if (countryPairAllowed && hasIntersection(aa.countries, ba.countries)) {
-    return true;
-  }
-
-  return false;
-}
-
 function buildAdjacency(deck: Deck): {
   explicitAdj: Map<string, Set<string>>;
   fullAdj: Map<string, Set<string>>;
@@ -202,6 +152,7 @@ function buildAdjacency(deck: Deck): {
   const cardMap = new Map<string, Card>();
   const explicitAdj = new Map<string, Set<string>>();
   const fullAdj = new Map<string, Set<string>>();
+  const rules = deck.meta.computedRules ?? DEFAULT_COMPUTED_RULES;
 
   for (const card of deck.cards) {
     if (!cardMap.has(card.id)) {
@@ -233,7 +184,7 @@ function buildAdjacency(deck: Deck): {
       const a = uniqueCards[i];
       const b = uniqueCards[j];
       const isExplicit = explicitAdj.get(a.id)?.has(b.id) ?? false;
-      if (isExplicit || hasComputedLink(a, b)) {
+      if (isExplicit || evaluateComputedLink(a, b, rules) !== null) {
         fullAdj.get(a.id)?.add(b.id);
         fullAdj.get(b.id)?.add(a.id);
         hybridEdgeCount++;

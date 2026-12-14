@@ -9,6 +9,7 @@ import { HandBar } from './components/HandBar';
 import { LinkLog } from './components/LinkLog';
 import { ShareModal } from './components/ShareModal';
 import { HelpModal } from './components/HelpModal';
+import { ALL_DECKS } from '../data/deckLoader';
 
 export function App() {
   const {
@@ -22,6 +23,7 @@ export function App() {
     feedback,
     isEncyclopediaOpen,
     startNewGame,
+    selectDeck,
     selectCard,
     placeSelectedCard,
     swapSelectedCard,
@@ -62,9 +64,23 @@ export function App() {
   return (
     <div className="app-shell">
       <header className="top-bar">
-        <div className="brand">
-          <h1>Фактологический Скраббл</h1>
-          <span className="deck-badge">Физика: Нобель</span>
+          <div className="brand">
+            <h1>Фактологический Скраббл</h1>
+            <div className="brand">
+            <h1>Фактологический Скраббл</h1>
+            <select
+              className="deck-badge"
+              aria-label="Выбор колоды"
+              value={deckIndex.deckId}
+              onChange={(e) => selectDeck(e.target.value)}
+            >
+              {ALL_DECKS.map((deck) => (
+                <option key={deck.meta.id} value={deck.meta.id}>
+                  {deck.meta.title} ({deck.cards.length})
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
         <div className="hud-stats">
@@ -194,9 +210,14 @@ export function App() {
           onCellClick={placeSelectedCard}
         />
 
-          <CardPreview card={selectedCard} />
+          <CardPreview
+            card={selectedCard}
+            cardTypeConfig={
+              selectedCard ? deckIndex.cardTypes[selectedCard.type] : undefined
+            }
+          />
 
-          <HandBar
+        <HandBar
             handIds={game.hand}
             deckIndex={deckIndex}
             selectedCardId={selectedCardId}
@@ -226,8 +247,11 @@ export function App() {
         onClose={() => setEncyclopediaOpen(false)}
       />
 
-      <HelpModal isOpen={isHelpOpen} onClose={() => setIsHelpOpen(false)} />
-
+<HelpModal
+  isOpen={isHelpOpen}
+  deckIndex={deckIndex}
+  onClose={() => setIsHelpOpen(false)}
+/>
       <ShareModal
         isOpen={isShareOpen}
         game={game}

@@ -1,5 +1,4 @@
 import type { DeckIndex } from '../../engine/graph';
-import type { Card } from '../../engine/types';
 
 interface HandBarProps {
   readonly handIds: readonly string[];
@@ -13,12 +12,6 @@ interface HandBarProps {
   readonly onSwapCard: () => void;
   readonly onUseHint: () => void;
 }
-
-const TYPE_LABELS: Readonly<Record<Card['type'], string>> = {
-  person: 'Лауреат',
-  discovery: 'Открытие',
-  bridge: 'Мост',
-};
 
 export function HandBar({
   handIds,
@@ -34,6 +27,7 @@ export function HandBar({
 }: HandBarProps) {
   const isLastLife = !disabled && lives === 1;
   const highlightSwap = isLastLife && canSwap;
+
   return (
     <section className="hand-section" aria-label="Карты в руке">
       <div className="hand-cards">
@@ -41,18 +35,20 @@ export function HandBar({
           const card = deckIndex.cardsById.get(id);
           if (!card) return null;
           const isSelected = id === selectedCardId;
+          const typeCfg = deckIndex.cardTypes[card.type];
 
           return (
             <button
               key={id}
               type="button"
               disabled={disabled}
-              className={`hand-card type-${card.type}${isSelected ? ' is-selected' : ''}`}
+              className={`hand-card${isSelected ? ' is-selected' : ''}`}
+              style={{ ['--card-color' as string]: typeCfg?.color ?? '#475569' }}
               onClick={() => onSelectCard(id)}
               aria-pressed={isSelected}
             >
               <div className="hand-card-header">
-                <span>{TYPE_LABELS[card.type]}</span>
+                <span>{typeCfg?.label ?? card.type}</span>
                 <span className="hand-card-points">+{card.basePoints}</span>
               </div>
               <div className="hand-card-title">{card.title}</div>

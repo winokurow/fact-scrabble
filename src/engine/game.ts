@@ -6,7 +6,7 @@ import {
     isWithinBounds,
     setCellCard,
   } from './board';
-  import { resolveBestLinkById, type DeckIndex } from './graph';
+  import { type DeckIndex, findLinkBetweenCards } from './graph';
   import { createSeededRng, shuffle } from './prng';
   import {
     HINT_PENALTY,
@@ -54,8 +54,8 @@ import {
   
     const sortedByDegree = [...allCards].sort(
       (a, b) =>
-        (index.allNeighbors.get(b.id)?.size ?? 0) -
-        (index.allNeighbors.get(a.id)?.size ?? 0),
+        (index.adjacency.get(b.id)?.size ?? 0) -
+        (index.adjacency.get(a.id)?.size ?? 0),
     );
   
     const hubPoolSize = Math.max(1, Math.ceil(sortedByDegree.length * 0.2));
@@ -171,12 +171,13 @@ import {
     const matchedLinks: MatchedLink[] = [];
     for (const neighborCell of occupiedNeighbors) {
       if (neighborCell.cardId === null) continue;
-      const link = resolveBestLinkById(index, cardId, neighborCell.cardId, {
-        x: neighborCell.x,
-        y: neighborCell.y,
-      });
-      if (link !== null) {
-        matchedLinks.push(link);
+      const link = findLinkBetweenCards(index, cardId, neighborCell.cardId);
+      if (link) {
+        matchedLinks.push({
+          ...link,
+          neighborPos: { x: neighborCell.x, y: neighborCell.y },
+
+        });
       }
     }
   
@@ -347,7 +348,7 @@ import {
       const neighbors = getOccupiedOrthogonalNeighbors(state.board, cellPos);
       let linksCount = 0;
       for (const nb of neighbors) {
-        if (nb.cardId && resolveBestLinkById(index, cardId, nb.cardId, { x: nb.x, y: nb.y })) {
+        if (nb.cardId && findLinkBetweenCards(index, cardId, nb.cardId)) {
           linksCount++;
         }
       }

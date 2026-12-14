@@ -1,70 +1,165 @@
+import { useEffect } from 'react';
+import type { DeckIndex } from '../../engine/graph';
+
 interface HelpModalProps {
-    readonly isOpen: boolean;
-    readonly onClose: () => void;
-  }
-  
-  export function HelpModal({ isOpen, onClose }: HelpModalProps) {
-    if (!isOpen) return null;
-  
-    return (
+  readonly isOpen: boolean;
+  readonly deckIndex?: DeckIndex;
+  readonly onClose: () => void;
+}
+
+export function HelpModal({ isOpen, deckIndex, onClose }: HelpModalProps) {
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
+
+  const cardTypes = deckIndex ? Object.values(deckIndex.cardTypes) : [];
+
+  return (
+    <div
+      className="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="help-modal-title"
+      onClick={onClose}
+    >
       <div
-        className="modal-backdrop"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Правила игры"
+        className="modal-card help-modal"
+        onClick={(e) => e.stopPropagation()}
       >
-        <div className="modal-card">
-          <div className="modal-header" style={{ justifyContent: 'space-between' }}>
-            <h3>Как играть</h3>
-            <button type="button" onClick={onClose} aria-label="Закрыть">
-              ✕
-            </button>
-          </div>
-  
-          <ul className="fact-list" style={{ marginTop: '12px' }}>
-            <li className="fact-item">
-              <div className="fact-item-header">
-                <span>1. Выкладывайте карты по смыслу</span>
-              </div>
-              <p className="fact-text">
-                Выберите карту в руке и нажмите на свободную клетку <strong>по горизонтали или вертикали</strong> от уже выложенной (диагонали не считаются). Карта должна иметь хотя бы одну общую связь с соседом: открытие, учитель–ученик, совместная премия, институт, год, страна или область физики.
+        <div className="modal-header">
+          <h2 id="help-modal-title">Правила игры</h2>
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={onClose}
+            aria-label="Закрыть правила"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div className="help-content">
+          <section className="help-section">
+            <h3>Цель игры</h3>
+            <p>
+              Выкладывайте карты из руки на поле рядом с уже открытыми картами,
+              соединяя их через достоверные факты или общие признаки, и
+              наберите как можно больше очков до окончания колоды или жизней.
+            </p>
+          </section>
+
+          {cardTypes.length > 0 && (
+            <section className="help-section">
+              <h3>Типы карт в колоде «{deckIndex?.deckTitle}»</h3>
+              <p>
+                {cardTypes
+                  .map((cfg) => `${cfg.emoji} ${cfg.label}`)
+                  .join(' · ')}
               </p>
-            </li>
-  
-            <li className="fact-item">
-              <div className="fact-item-header">
-                <span>2. Три типа карт</span>
-              </div>
-              <p className="fact-text">
-                <strong style={{ color: 'var(--person)' }}>Синие</strong> — лауреаты,{' '}
-                <strong style={{ color: 'var(--discovery)' }}>зелёные</strong> — открытия и явления,{' '}
-                <strong style={{ color: 'var(--bridge)' }}>оранжевые</strong> — «мосты» (лаборатории, институты и события, связывающие разных учёных).
-              </p>
-            </li>
-  
-            <li className="fact-item">
-              <div className="fact-item-header">
-                <span>3. Комбо и бонусы поля</span>
-              </div>
-              <p className="fact-text">
-                Связь сразу с <strong>2–4 соседями</strong> умножает очки за ход (×1.5 / ×2.2 / ×3.0). Цветные клетки дают бонусы: <strong>×2 СВЯЗЬ</strong>, <strong>×2 ХОД</strong> или <strong>+5</strong> очков.
-              </p>
-            </li>
-  
-            <li className="fact-item">
-              <div className="fact-item-header">
-                <span>4. Жизни и замена карты</span>
-              </div>
-              <p className="fact-text">
-                У вас <strong>3 жизни ♥♥♥</strong>: ошибочная выкладка возвращает карту в руку и отнимает 1 жизнь. Если карту некуда пристроить — используйте <strong>«Обменять карту (−3)»</strong> или разовую <strong>«Подсказку (−5)»</strong>.
-              </p>
-            </li>
-          </ul>
-  
-          <button type="button" className="primary-btn" style={{ width: '100%' }} onClick={onClose}>
-            Понятно, к игре
+            </section>
+          )}
+
+          <section className="help-section">
+            <h3>Как сделать ход</h3>
+            <ol>
+              <li>
+                <strong>Выберите карту в руке</strong> — появится её краткое
+                описание и подсветится доступная зона вокруг выложенных карт.
+              </li>
+              <li>
+                <strong>Нажмите на соседнюю свободную клетку</strong> (по
+                горизонтали или вертикали; диагональ не учитывается).
+              </li>
+              <li>
+                <strong>Подтвердите связь</strong> — новая карта должна иметь
+                общий факт или признак с <strong>каждым</strong> своим соседом.
+                Стыковка сразу с несколькими картами приносит комбо-множитель.
+              </li>
+            </ol>
+          </section>
+
+          <section className="help-section">
+            <h3>Бонусные клетки</h3>
+            <ul>
+              <li>
+                <strong>⚛️ Старт</strong> — центральная опорная карта партии.
+              </li>
+              <li>
+                <strong>×2 СВЯЗЬ</strong> — удваивает очки за связи,
+                образованные на этой клетке.
+              </li>
+              <li>
+                <strong>×2 ХОД</strong> — удваивает итоговые очки за весь ход.
+              </li>
+              <li>
+                <strong>+5</strong> — добавляет 5 бонусных очков к результату
+                хода.
+              </li>
+            </ul>
+          </section>
+
+          <section className="help-section">
+            <h3>Жизни и вспомогательные действия</h3>
+            <ul>
+              <li>
+                <strong>3 жизни (♥)</strong> — при ошибочном ходе карта
+                возвращается в руку, и списывается 1 жизнь.
+              </li>
+              <li>
+                <strong>Щит новичка</strong> — первая ошибка за партию не
+                отнимает жизнь.
+              </li>
+              <li>
+                <strong>Обмен карты (−3 очка)</strong> — заменяет выбранную
+                карту в руке на новую из колоды добора.
+              </li>
+              <li>
+                <strong>Подсказка (−5 очков)</strong> — отмечает подходящую
+                клетку для выбранной карты (доступна 1 раз за партию).
+              </li>
+            </ul>
+          </section>
+
+          <section className="help-section">
+            <h3>Режимы и прогресс</h3>
+            <ul>
+              <li>
+                <strong>Новая партия</strong> — случайная раздача выбранной
+                колоды.
+              </li>
+              <li>
+                <strong>Челлендж дня</strong> — единый ежедневный расклад по
+                выбранной теме.
+              </li>
+              <li>
+                <strong>Завершить</strong> — досрочное окончание партии с
+                сохранением текущего счёта.
+              </li>
+              <li>
+                <strong>Энциклопедия</strong> — коллекция всех фактов и связей,
+                открытых вами в партиях.
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <div className="modal-footer">
+          <button type="button" className="primary-btn" onClick={onClose}>
+            Понятно
           </button>
         </div>
       </div>
-    );
-  }
+    </div>
+  );
+}

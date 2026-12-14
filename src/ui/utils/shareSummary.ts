@@ -1,32 +1,18 @@
-import { BOARD_CENTER, BOARD_SIZE } from '../../engine/board';
 import type { DeckIndex } from '../../engine/graph';
-import type { CardType, GameState } from '../../engine/types';
+import type { Board, GameState } from '../../engine/types';
 
-const TYPE_EMOJI: Readonly<Record<CardType, string>> = {
-  person: '🟦',    // Лауреат
-  discovery: '🟩', // Открытие
-  bridge: '🟧',    // Мост (институт/событие)
-};
-
-const EMPTY_CELL_EMOJI = '⬜';
-const START_CENTER_EMOJI = '⚛️';
-
-/**
- * Crops the 11x11 board to the minimal bounding box of placed cards
- * so the emoji grid does not wrap awkwardly on mobile messengers.
- */
 export function buildEmojiBoardGrid(
-  game: GameState,
+  board: Board,
   deckIndex: DeckIndex,
 ): string {
-  let minX = BOARD_SIZE;
-  let maxX = -1;
-  let minY = BOARD_SIZE;
-  let maxY = -1;
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
 
-  for (let y = 0; y < BOARD_SIZE; y++) {
-    for (let x = 0; x < BOARD_SIZE; x++) {
-      if (game.board[y][x].cardId !== null) {
+  for (let y = 0; y < board.length; y++) {
+    for (let x = 0; x < board[y].length; x++) {
+      if (board[y][x].cardId !== null) {
         if (x < minX) minX = x;
         if (x > maxX) maxX = x;
         if (y < minY) minY = y;
@@ -35,60 +21,60 @@ export function buildEmojiBoardGrid(
     }
   }
 
-  if (maxX < minX || maxY < minY) {
-    return START_CENTER_EMOJI;
+  if (minX > maxX || minY > maxY) {
+    return '⬜';
   }
 
   const rows: string[] = [];
   for (let y = minY; y <= maxY; y++) {
-    let rowStr = '';
+    let line = '';
     for (let x = minX; x <= maxX; x++) {
-      const cardId = game.board[y][x].cardId;
-      if (cardId === null) {
-        rowStr += EMPTY_CELL_EMOJI;
-      } else if (x === BOARD_CENTER.x && y === BOARD_CENTER.y) {
-        rowStr += START_CENTER_EMOJI;
-      } else {
-        const card = deckIndex.cardsById.get(cardId);
-        rowStr += card ? TYPE_EMOJI[card.type] : '🟨';
+      const cell = board[y][x];
+      if (!cell.cardId) {
+        line += '⬜';
+        continue;
       }
+      if (cell.bonus === 'START') {
+        line += '⚛️';
+        continue;
+      }
+      const card = deckIndex.cardsById.get(cell.cardId);
+      line += card ? (deckIndex.cardTypes[card.type]?.emoji ?? '🟨') : '🟨';
     }
-    rows.push(rowStr);
+    rows.push(line);
   }
 
   return rows.join('\n');
 }
 
-/**
- * Builds a Wordle-style shareable text summary for a finished solo game.
- */
 export function buildShareSummary(
   game: GameState,
   deckIndex: DeckIndex,
 ): string {
-  const modeLabel =
+  const dailyDate = game.seed.includes(':')
+    ? game.seed.split(':')[1]
+    : game.seed;
+  const header =
     game.mode === 'daily'
-      ? `Челлендж дня (${game.seed.split(':')[1] ?? 'UTC'})`
-      : 'Обычная партия';
+      ? `Фактологический Скраббл — Челлендж дня (${dailyDate})`
+      : `Фактологический Скраббл — ${deckIndex.deckTitle}`;
 
-  const statusEmoji = game.status === 'VICTORY' ? '🏆' : '💥';
-  const hearts =
-    '♥'.repeat(Math.max(0, game.lives)) +
-    '♡'.repeat(Math.max(0, 3 - game.lives));
+const totalLinks = game.linkHistory.length;
+  const livesHearts =
+    game.lives > 0 ? '♥'.repeat(game.lives) : '0 ♥';
 
-  const totalLinks = game.linkHistory.reduce(
-    (sum, entry) => sum + entry.links.length,
-    0,
-  );
-
-  const emojiGrid = buildEmojiBoardGrid(game, deckIndex);
+  const grid = buildEmojiBoardGrid(game.board, deckIndex);
+  const legendItems = Object.values(deckIndex.cardTypes)
+    .map((cfg) => `${cfg.emoji} ${cfg.label.toLowerCase()}`)
+    .join(' · ');
 
   return [
-    `Фактологический Скраббл — ${modeLabel} ${statusEmoji}`,
-    `Очки: ${game.score} | Ходов: ${game.turn} | Связей: ${totalLinks} | Жизни: ${hearts}`,
+    header,
+    `Колода: ${deckIndex.deckTitle}`,
+    `Очки: ${game.score} | Ходов: ${game.turn} | Связей: ${totalLinks} | Жизни: ${livesHearts}`,
     '',
-    emojiGrid,
+    grid,
     '',
-    '⚛️ старт · 🟦 лауреат · 🟩 открытие · 🟧 мост',
+    `⚛️ старт · ${legendItems}`,
   ].join('\n');
 }
