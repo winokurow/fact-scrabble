@@ -35,10 +35,22 @@ export interface BoardCell {
 /** 11x11 board indexed as board[y][x] (row-major) */
 export type Board = ReadonlyArray<ReadonlyArray<BoardCell>>;
 
-export interface CardAttributes {
-  readonly year?: number | null;
-  readonly countries?: readonly string[];
-  readonly fields?: readonly string[];
+export type AttributeValue = string | number | readonly string[] | null | undefined;
+export type CardAttributes = Readonly<Record<string, AttributeValue>>;
+
+export interface CardTypeConfig {
+  readonly label: string;
+  readonly color: string;
+  readonly emoji: string;
+}
+
+export interface ComputedLinkRule {
+  readonly id: string;
+  readonly attribute: string;
+  readonly weight: number;
+  readonly label: string;
+  readonly factTemplate: string; // поддерживает плейсхолдер {value}
+  readonly allowedTypePairs?: ReadonlyArray<readonly [string, string]>;
 }
 
 export interface Card {
@@ -60,14 +72,19 @@ export interface Edge {
   readonly fact: string;
 }
 
+export interface DeckMeta {
+  readonly id: string;
+  readonly title: string;
+  readonly description?: string;
+  readonly version: string;
+  readonly language: 'ru' | 'en' | 'de';
+  readonly cardTypes?: Readonly<Record<string, CardTypeConfig>>;
+  readonly linkTypes?: Readonly<Record<string, string>>;
+  readonly computedRules?: readonly ComputedLinkRule[];
+}
+
 export interface Deck {
-  readonly meta: {
-    readonly id: string;
-    readonly title: string;
-    readonly description?: string;
-    readonly version: string;
-    readonly language: 'ru' | 'en' | 'de';
-  };
+  readonly meta: DeckMeta;
   readonly cards: readonly Card[];
   readonly edges: readonly Edge[];
 }
