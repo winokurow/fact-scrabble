@@ -1,14 +1,29 @@
-import { buildDeckIndex, DeckIndex } from '../engine/graph';
+import { buildDeckIndex, type DeckIndex } from '../engine/graph';
 import type { Deck } from '../engine/types';
-import nobelPhysicsRaw from './decks/nobel-physics.json';
+import nobelPhysics from './decks/nobel-physics.json';
+import worldGeography from './decks/world-geography.json';
+import greatInventions from './decks/great-inventions.json';
+import periodicTable from './decks/periodic-table.json';
 
-export const DEFAULT_DECK = nobelPhysicsRaw as unknown as Deck;
+export const ALL_DECKS: readonly Deck[] = [
+  nobelPhysics as Deck,
+  worldGeography as Deck,
+  greatInventions as Deck,
+  periodicTable as Deck,
+];
 
-let cachedIndex: DeckIndex | null = null;
+const indexCache = new Map<string, DeckIndex>();
+
+export function getDeckIndexById(deckId: string): DeckIndex {
+  const deck = ALL_DECKS.find((d) => d.meta.id === deckId) ?? ALL_DECKS[0];
+  let cached = indexCache.get(deck.meta.id);
+  if (!cached) {
+    cached = buildDeckIndex(deck);
+    indexCache.set(deck.meta.id, cached);
+  }
+  return cached;
+}
 
 export function getDefaultDeckIndex(): DeckIndex {
-  if (!cachedIndex) {
-    cachedIndex = buildDeckIndex(DEFAULT_DECK);
-  }
-  return cachedIndex;
+  return getDeckIndexById(ALL_DECKS[0].meta.id);
 }

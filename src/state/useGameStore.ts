@@ -1,6 +1,6 @@
 import { create } from 'zustand';
-import { getDefaultDeckIndex } from '../data/deckLoader';
 import { getAdjacentEmptyCells } from '../engine/board';
+import { getDeckIndexById, getDefaultDeckIndex } from '../data/deckLoader';
 import {
   finishGame,
   initGame,
@@ -56,6 +56,7 @@ interface GameStoreState {
   dismissTurnPopup: () => void;
   clearFeedback: () => void;
   setEncyclopediaOpen: (open: boolean) => void;
+  selectDeck: (deckId: string) => void;
 }
 
 function createRandomSeed(deckId: string): string {
@@ -125,6 +126,36 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       });
     },
 
+    selectDeck: (deckId) => {
+      const { deckIndex: currentIdx, game } = get();
+      if (deckId === currentIdx.deckId) return;
+
+      if (
+        game.status === 'IN_PROGRESS' &&
+        game.turn > 0 &&
+        !window.confirm('Текущая партия будет сброшена. Переключить колоду?')
+      ) {
+        return;
+      }
+
+      const nextIdx = getDeckIndexById(deckId);
+      const seed =
+        game.mode === 'daily'
+          ? formatDailySeed(nextIdx.deckId)
+          : createRandomSeed(nextIdx.deckId);
+      const nextGame = initGame(nextIdx, seed, game.mode);
+
+      set({
+        deckIndex: nextIdx,
+        game: nextGame,
+        selectedCardId: null,
+        validPlacementCells: [],
+        hintPos: null,
+        lastTurnPopup: null,
+        feedback: null,
+      });
+    },
+    
     selectCard: (cardId) => {
       const { game, selectedCardId } = get();
       if (game.status !== 'IN_PROGRESS') return;
