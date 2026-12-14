@@ -64,12 +64,10 @@ export function App() {
   return (
     <div className="app-shell">
       <header className="top-bar">
-          <div className="brand">
-            <h1>Фактологический Скраббл</h1>
-            <div className="brand">
+        <div className="brand">
             <h1>Фактологический Скраббл</h1>
             <select
-              className="deck-badge"
+              className="deck-badge deck-select"
               aria-label="Выбор колоды"
               value={deckIndex.deckId}
               onChange={(e) => selectDeck(e.target.value)}
@@ -81,7 +79,6 @@ export function App() {
               ))}
             </select>
           </div>
-        </div>
 
         <div className="hud-stats">
           <div className="stat-pill">

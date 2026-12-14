@@ -47,13 +47,36 @@ body {
 
 .brand {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 8px 12px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .brand h1 {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: clamp(1.1rem, 4.5vw, 1.45rem);
+  line-height: 1.2;
+}
+
+.deck-select {
+  cursor: pointer;
+  max-width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 640px) {
+  .brand {
+    width: 100%;
+  }
+
+  .deck-select {
+    width: 100%;
+  }
 }
 
 .deck-badge {
