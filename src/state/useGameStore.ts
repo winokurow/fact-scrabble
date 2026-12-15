@@ -46,6 +46,8 @@ interface GameStoreState {
   readonly lastTurnPopup: LastTurnPopup | null;
   readonly feedback: FeedbackBanner | null;
   readonly isEncyclopediaOpen: boolean;
+  readonly inspectedCardId: string | null;
+  inspectCard: (cardId: string | null) => void;
 
   startNewGame: (mode?: GameMode) => void;
   selectCard: (cardId: string | null) => void;
@@ -108,7 +110,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     lastTurnPopup: null,
     feedback: null,
     isEncyclopediaOpen: false,
-
+    inspectedCardId: null,
     startNewGame: (mode = 'standard') => {
       const { deckIndex: idx } = get();
       const seed =
@@ -166,6 +168,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
 
       set({
         selectedCardId: nextSelected,
+        inspectedCardId: null,
         validPlacementCells: cells,
         hintPos: null,
         feedback: null,
@@ -341,6 +344,18 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         selectedCardId: null,
         validPlacementCells: [],
         hintPos: null,
+      });
+    },
+
+    inspectCard: (cardId) => {
+      const { inspectedCardId } = get();
+      const nextInspected = cardId === inspectedCardId ? null : cardId;
+      set({
+        inspectedCardId: nextInspected,
+        selectedCardId: null,
+        validPlacementCells: [],
+        hintPos: null,
+        feedback: null,
       });
     },
 

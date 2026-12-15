@@ -17,6 +17,7 @@ export function App() {
     game,
     progress,
     selectedCardId,
+    inspectedCardId,
     validPlacementCells,
     hintPos,
     lastTurnPopup,
@@ -25,6 +26,7 @@ export function App() {
     startNewGame,
     selectDeck,
     selectCard,
+    inspectCard,
     placeSelectedCard,
     swapSelectedCard,
     requestHint,
@@ -42,16 +44,26 @@ export function App() {
   const bestScore =
     game.mode === 'daily' ? progress.highScoreDaily : progress.highScoreStandard;
 
-  const selectedCard = selectedCardId
-    ? (deckIndex.cardsById.get(selectedCardId) ?? null)
-    : null;
-
   const latestMove =
     game.linkHistory.length > 0
       ? game.linkHistory[game.linkHistory.length - 1].placedPos
       : null;
 
   const isGameOver = game.status !== 'IN_PROGRESS';
+
+  const previewCardId = selectedCardId ?? inspectedCardId;
+  const previewCard = previewCardId
+    ? (deckIndex.cardsById.get(previewCardId) ?? null)
+    : null;
+
+    const handleBoardCellClick = (pos: { x: number; y: number }) => {
+      const cell = game.board[pos.y]?.[pos.x];
+      if (cell?.cardId) {
+        inspectCard(cell.cardId);
+        return;
+      }
+      placeSelectedCard(pos);
+    };
 
   useEffect(() => {
     if (isGameOver) {
@@ -198,19 +210,19 @@ export function App() {
       <main className="workspace">
         <div className="play-column">
         <BoardGrid
-          board={game.board}
-          deckIndex={deckIndex}
-          availableCells={validPlacementCells}
-          hintPos={hintPos}
-          latestPos={latestMove}
-          seed={game.seed}
-          onCellClick={placeSelectedCard}
-        />
+            board={game.board}
+            deckIndex={deckIndex}
+            availableCells={validPlacementCells}
+            hintPos={hintPos}
+            latestPos={latestMove}
+            seed={game.seed}
+            onCellClick={handleBoardCellClick}
+          />
 
           <CardPreview
-            card={selectedCard}
+            card={previewCard}
             cardTypeConfig={
-              selectedCard ? deckIndex.cardTypes[selectedCard.type] : undefined
+              previewCard ? deckIndex.cardTypes[previewCard.type] : undefined
             }
           />
 
