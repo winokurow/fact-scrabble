@@ -23,6 +23,10 @@ import {
   recordGameCompletion,
   type PlayerProgress,
 } from './storage';
+import {
+  clearChallengeParamsFromUrl,
+  parseChallengeParams,
+} from '../ui/utils/challengeUrl';
 
 export interface LastTurnPopup {
   readonly turn: number;
@@ -61,8 +65,10 @@ interface GameStoreState {
   selectDeck: (deckId: string) => void;
 }
 
-function createRandomSeed(deckId: string): string {
-  return `${deckId}:std:${Date.now()}`;
+function createRandomSeed(): string {
+  const code = Math.floor(1000 + Math.random() * 9000);
+  const suffix = Date.now().toString(36).slice(-2);
+  return `challenge-${code}${suffix}`;
 }
 
 function formatRejectMessage(reason?: PlaceCardRejectReason, neighborTitles: readonly string[] = [], firstTurnProtected = false,): string {
@@ -93,34 +99,41 @@ function formatRejectMessage(reason?: PlaceCardRejectReason, neighborTitles: rea
 }
 
 export const useGameStore = create<GameStoreState>((set, get) => {
-  const deckIndex = getDefaultDeckIndex();
-  const initialGame = initGame(
-    deckIndex,
-    createRandomSeed(deckIndex.deckId),
-    'standard',
-  );
+  const challenge = parseChallengeParams();
+  const deckIndex = challenge
+    ? getDeckIndexById(challenge.deckId)
+    : getDefaultDeckIndex();
+  const initialSeed = challenge ? challenge.seed : createRandomSeed();
+  const initialGame = initGame(deckIndex, initialSeed, 'standard');
 
   return {
     deckIndex,
     game: initialGame,
     progress: loadProgress(),
     selectedCardId: null,
+    inspectedCardId: null,
     validPlacementCells: [],
     hintPos: null,
     lastTurnPopup: null,
-    feedback: null,
+    feedback: challenge
+      ? {
+          type: 'info',
+          message: `Вызов принят! Колода «${deckIndex.deckTitle}», расклад ${challenge.seed}.`,
+        }
+      : null,
     isEncyclopediaOpen: false,
-    inspectedCardId: null,
     startNewGame: (mode = 'standard') => {
+      clearChallengeParamsFromUrl();
       const { deckIndex: idx } = get();
       const seed =
         mode === 'daily'
           ? formatDailySeed(idx.deckId)
-          : createRandomSeed(idx.deckId);
+          : createRandomSeed();
       const nextGame = initGame(idx, seed, mode);
       set({
         game: nextGame,
         selectedCardId: null,
+        inspectedCardId: null,
         validPlacementCells: [],
         hintPos: null,
         lastTurnPopup: null,
@@ -140,17 +153,19 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         return;
       }
 
+      clearChallengeParamsFromUrl();
       const nextIdx = getDeckIndexById(deckId);
       const seed =
         game.mode === 'daily'
           ? formatDailySeed(nextIdx.deckId)
-          : createRandomSeed(nextIdx.deckId);
+          : createRandomSeed();
       const nextGame = initGame(nextIdx, seed, game.mode);
 
       set({
         deckIndex: nextIdx,
         game: nextGame,
         selectedCardId: null,
+        inspectedCardId: null,
         validPlacementCells: [],
         hintPos: null,
         lastTurnPopup: null,

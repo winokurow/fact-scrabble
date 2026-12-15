@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { DeckIndex } from '../../engine/graph';
 import type { GameState } from '../../engine/types';
 import { buildShareSummary } from '../utils/shareSummary';
+import { buildChallengeUrl } from '../utils/challengeUrl';
 
 interface ShareModalProps {
   readonly isOpen: boolean;
@@ -59,9 +60,18 @@ export function ShareModal({
   onPlayAgain,
 }: ShareModalProps) {
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle');
+  const [challengeCopied, setChallengeCopied] = useState(false);
+  const challengeTimer = useRef<ReturnType<typeof window.setTimeout> | null>(null);
 
   useEffect(() => {
     setCopyState('idle');
+    setChallengeCopied(false);
+    return () => {
+      if (challengeTimer.current !== null) {
+        window.clearTimeout(challengeTimer.current);
+        challengeTimer.current = null;
+      }
+    };
   }, [isOpen, game.seed, game.turn]);
 
   if (!isOpen) return null;
@@ -78,6 +88,22 @@ export function ShareModal({
     setCopyState(success ? 'copied' : 'error');
   };
 
+  const handleCopyChallenge = async () => {
+    const url = buildChallengeUrl(deckIndex.deckId, game.seed);
+    try {
+      await navigator.clipboard.writeText(url);
+      setChallengeCopied(true);
+      if (challengeTimer.current !== null) {
+        window.clearTimeout(challengeTimer.current);
+      }
+      challengeTimer.current = window.setTimeout(() => {
+        challengeTimer.current = null;
+        setChallengeCopied(false);
+      }, 2500);
+    } catch {
+      window.prompt('Скопируйте ссылку-вызов:', url);
+    }
+  };
   return (
     <div
       className="modal-backdrop"
@@ -88,6 +114,13 @@ export function ShareModal({
       <div className="modal-card share-modal">
         <div className="modal-header" style={{ justifyContent: 'space-between' }}>
           <h3>{isVictory ? '🏆 Партия завершена!' : '💥 Закончились жизни!'}</h3>
+          <button
+            type="button"
+            className="secondary-btn"
+            onClick={handleCopyChallenge}
+          >
+            {challengeCopied ? 'Ссылка скопирована ✓' : 'Бросить вызов другу'}
+          </button>
           <button type="button" onClick={onClose} aria-label="Закрыть">
             ✕
           </button>
