@@ -51,8 +51,10 @@ interface GameStoreState {
   readonly feedback: FeedbackBanner | null;
   readonly isEncyclopediaOpen: boolean;
   readonly inspectedCardId: string | null;
-  inspectCard: (cardId: string | null) => void;
+  readonly awaitingHandoff: boolean;
 
+  confirmHandoff: () => void;
+  inspectCard: (cardId: string | null) => void;
   startNewGame: (mode?: GameMode) => void;
   selectCard: (cardId: string | null) => void;
   placeSelectedCard: (pos: Position) => void;
@@ -71,7 +73,20 @@ function createRandomSeed(): string {
   return `challenge-${code}${suffix}`;
 }
 
-function formatRejectMessage(reason?: PlaceCardRejectReason, neighborTitles: readonly string[] = [], firstTurnProtected = false,): string {
+function didHotseatPlayerSwitch(prev: GameState, next: GameState): boolean {
+  return Boolean(
+    prev.hotseat &&
+      next.hotseat &&
+      next.status === 'IN_PROGRESS' &&
+      prev.hotseat.activePlayerIndex !== next.hotseat.activePlayerIndex,
+  );
+}
+
+function formatRejectMessage(
+  reason?: PlaceCardRejectReason,
+  neighborTitles: readonly string[] = [],
+  firstTurnProtected = false,
+): string {
   switch (reason) {
     case 'NO_VALID_LINKS': {
       const neighborsPart =
@@ -82,7 +97,7 @@ function formatRejectMessage(reason?: PlaceCardRejectReason, neighborTitles: rea
         return `Щит новичка: ${neighborsPart} Карта возвращена в руку, жизнь сохранена — попробуйте другую карту или посмотрите «? Правила».`;
       }
       return `${neighborsPart} Карта возвращена в руку, потеряна 1 жизнь.`;
-    }   
+    }
     case 'NOT_ADJACENT':
       return 'Карту можно выложить только рядом с уже выложенной картой.';
     case 'CELL_OCCUPIED':
@@ -122,6 +137,10 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         }
       : null,
     isEncyclopediaOpen: false,
+    awaitingHandoff: false,
+
+    confirmHandoff: () => set({ awaitingHandoff: false }),
+
     startNewGame: (mode = 'standard') => {
       clearChallengeParamsFromUrl();
       const { deckIndex: idx } = get();
@@ -138,6 +157,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         hintPos: null,
         lastTurnPopup: null,
         feedback: null,
+        awaitingHandoff: false,
       });
     },
 
@@ -170,12 +190,13 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         hintPos: null,
         lastTurnPopup: null,
         feedback: null,
+        awaitingHandoff: false,
       });
     },
-    
+
     selectCard: (cardId) => {
-      const { game, selectedCardId } = get();
-      if (game.status !== 'IN_PROGRESS') return;
+      const { game, selectedCardId, awaitingHandoff } = get();
+      if (game.status !== 'IN_PROGRESS' || awaitingHandoff) return;
 
       const nextSelected = cardId === selectedCardId ? null : cardId;
       const cells =
@@ -191,18 +212,23 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     },
 
     placeSelectedCard: (pos) => {
-      const { game, deckIndex: idx, selectedCardId, progress } = get();
+      const { game, deckIndex: idx, selectedCardId, progress, awaitingHandoff } =
+        get();
+      if (awaitingHandoff) return;
+
       if (!selectedCardId) {
         set({
           feedback: {
             type: 'info',
-            message: 'Выберите карту в руке, затем нажмите на свободную соседнюю клетку.',
+            message:
+              'Выберите карту в руке, затем нажмите на свободную соседнюю клетку.',
           },
         });
         return;
       }
 
       const result = placeCard(game, idx, selectedCardId, pos);
+      const playerSwitched = didHotseatPlayerSwitch(game, result.nextState);
 
       if (!result.valid) {
         const isDefeat = result.nextState.status === 'DEFEAT';
@@ -210,26 +236,35 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         const neighborTitles = (result.checkedNeighborIds ?? []).map(
           (id) => idx.cardsById.get(id)?.title ?? id,
         );
-        const nextProgress = isDefeat
-          ? recordGameCompletion(progress, {
-              mode: result.nextState.mode,
-              seed: result.nextState.seed,
-              score: result.nextState.score,
-              won: false,
-              turns: result.nextState.turn,
-            })
-          : progress;
+        const nextProgress =
+          isDefeat && result.nextState.mode !== 'hotseat'
+            ? recordGameCompletion(progress, {
+                mode: result.nextState.mode,
+                seed: result.nextState.seed,
+                score: result.nextState.score,
+                won: false,
+                turns: result.nextState.turn,
+              })
+            : progress;
+
+        const clearSelection = isDefeat || playerSwitched;
 
         set({
           game: result.nextState,
           progress: nextProgress,
-          selectedCardId: isDefeat ? null : selectedCardId,
-          validPlacementCells: isDefeat
+          selectedCardId: clearSelection ? null : selectedCardId,
+          inspectedCardId: null,
+          validPlacementCells: clearSelection
             ? []
             : getAdjacentEmptyCells(result.nextState.board),
+          awaitingHandoff: playerSwitched,
           feedback: {
             type: 'error',
-            message: formatRejectMessage(result.reason, neighborTitles, isShielded,),
+            message: formatRejectMessage(
+              result.reason,
+              neighborTitles,
+              isShielded,
+            ),
           },
         });
         return;
@@ -241,7 +276,10 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         result.matchedLinks,
       );
 
-      if (result.nextState.status === 'VICTORY') {
+      if (
+        result.nextState.status === 'VICTORY' &&
+        result.nextState.mode !== 'hotseat'
+      ) {
         nextProgress = recordGameCompletion(nextProgress, {
           mode: result.nextState.mode,
           seed: result.nextState.seed,
@@ -255,9 +293,11 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         game: result.nextState,
         progress: nextProgress,
         selectedCardId: null,
+        inspectedCardId: null,
         validPlacementCells: [],
         hintPos: null,
         feedback: null,
+        awaitingHandoff: playerSwitched,
         lastTurnPopup: {
           turn: result.nextState.turn,
           placedCardId: selectedCardId,
@@ -268,7 +308,9 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     },
 
     swapSelectedCard: () => {
-      const { game, selectedCardId } = get();
+      const { game, selectedCardId, awaitingHandoff } = get();
+      if (awaitingHandoff) return;
+
       if (!selectedCardId) {
         set({
           feedback: {
@@ -293,11 +335,15 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         return;
       }
 
+      const playerSwitched = didHotseatPlayerSwitch(game, res.nextState);
+
       set({
         game: res.nextState,
         selectedCardId: null,
+        inspectedCardId: null,
         validPlacementCells: [],
         hintPos: null,
+        awaitingHandoff: playerSwitched,
         feedback: {
           type: 'info',
           message: 'Карта заменена (−3 очка).',
@@ -306,12 +352,15 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     },
 
     requestHint: () => {
-      const { game, deckIndex: idx, selectedCardId } = get();
+      const { game, deckIndex: idx, selectedCardId, awaitingHandoff } = get();
+      if (awaitingHandoff) return;
+
       if (!selectedCardId) {
         set({
           feedback: {
             type: 'info',
-            message: 'Сначала выберите карту в руке, чтобы получить подсказку (−5 очков).',
+            message:
+              'Сначала выберите карту в руке, чтобы получить подсказку (−5 очков).',
           },
         });
         return;
@@ -343,7 +392,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       const { game, progress } = get();
       const finished = finishGame(game);
       const nextProgress =
-        finished.status === 'VICTORY'
+        finished.status === 'VICTORY' && finished.mode !== 'hotseat'
           ? recordGameCompletion(progress, {
               mode: finished.mode,
               seed: finished.seed,
@@ -357,8 +406,10 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         game: finished,
         progress: nextProgress,
         selectedCardId: null,
+        inspectedCardId: null,
         validPlacementCells: [],
         hintPos: null,
+        awaitingHandoff: false,
       });
     },
 

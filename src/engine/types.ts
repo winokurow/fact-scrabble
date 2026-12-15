@@ -96,7 +96,7 @@ export interface LinkHistoryEntry {
   readonly scoreDelta: number;
 }
 
-export type GameMode = 'standard' | 'daily';
+export type GameMode = 'standard' | 'daily' | 'hotseat';
 
 export type GameStatus = 'IN_PROGRESS' | 'VICTORY' | 'DEFEAT';
 
@@ -116,6 +116,23 @@ export interface GameState {
   readonly firstTurnShieldUsed: boolean;
   readonly status: GameStatus;
   readonly linkHistory: readonly LinkHistoryEntry[];
+  readonly hotseat?: HotseatState;
+}
+
+export interface HotseatPlayer {
+  readonly id: 0 | 1;
+  readonly name: string;
+  readonly score: number;
+  readonly lives: number;
+  readonly hand: readonly string[];
+  readonly streak: number;
+  readonly hintUsed: boolean;
+  readonly firstTurnShieldUsed: boolean;
+}
+
+export interface HotseatState {
+  readonly activePlayerIndex: 0 | 1;
+  readonly players: readonly [HotseatPlayer, HotseatPlayer];
 }
 
 export type PlaceCardRejectReason =

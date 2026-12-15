@@ -96,8 +96,7 @@ export function ShareModal({
       if (challengeTimer.current !== null) {
         window.clearTimeout(challengeTimer.current);
       }
-      challengeTimer.current = window.setTimeout(() => {
-        challengeTimer.current = null;
+      challengeTimer.current = setTimeout(() => {
         setChallengeCopied(false);
       }, 2500);
     } catch {

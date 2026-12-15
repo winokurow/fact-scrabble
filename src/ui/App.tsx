@@ -1,15 +1,15 @@
 import './styles.css';
 import { useEffect, useState } from 'react';
+import { ALL_DECKS } from '../data/deckLoader';
 import { useGameStore } from '../state/useGameStore';
 import { BoardGrid } from './components/BoardGrid';
 import { CardPreview } from './components/CardPreview';
 import { EncyclopediaModal } from './components/EncyclopediaModal';
 import { FactModal } from './components/FactModal';
 import { HandBar } from './components/HandBar';
+import { HelpModal } from './components/HelpModal';
 import { LinkLog } from './components/LinkLog';
 import { ShareModal } from './components/ShareModal';
-import { HelpModal } from './components/HelpModal';
-import { ALL_DECKS } from '../data/deckLoader';
 
 export function App() {
   const {
@@ -23,6 +23,8 @@ export function App() {
     lastTurnPopup,
     feedback,
     isEncyclopediaOpen,
+    awaitingHandoff,
+    confirmHandoff,
     startNewGame,
     selectDeck,
     selectCard,
@@ -56,14 +58,34 @@ export function App() {
     ? (deckIndex.cardsById.get(previewCardId) ?? null)
     : null;
 
-    const handleBoardCellClick = (pos: { x: number; y: number }) => {
-      const cell = game.board[pos.y]?.[pos.x];
-      if (cell?.cardId) {
-        inspectCard(cell.cardId);
-        return;
-      }
-      placeSelectedCard(pos);
-    };
+  const handleBoardCellClick = (pos: { x: number; y: number }) => {
+    const cell = game.board[pos.y]?.[pos.x];
+    if (cell?.cardId) {
+      inspectCard(cell.cardId);
+      return;
+    }
+    placeSelectedCard(pos);
+  };
+
+  const hotseatOutcome = (() => {
+    if (!game.hotseat || !isGameOver) return null;
+    const [p1, p2] = game.hotseat.players;
+
+    let headline: string;
+    if (p1.lives === 0) {
+      headline = `Победил ${p2.name}! (у ${p1.name} закончились жизни)`;
+    } else if (p2.lives === 0) {
+      headline = `Победил ${p1.name}! (у ${p2.name} закончились жизни)`;
+    } else if (p1.score > p2.score) {
+      headline = `Победил ${p1.name}!`;
+    } else if (p2.score > p1.score) {
+      headline = `Победил ${p2.name}!`;
+    } else {
+      headline = 'Ничья!';
+    }
+
+    return { headline, p1, p2 };
+  })();
 
   useEffect(() => {
     if (isGameOver) {
@@ -77,46 +99,76 @@ export function App() {
     <div className="app-shell">
       <header className="top-bar">
         <div className="brand">
-            <h1>Фактологический Скраббл</h1>
-            <select
-              className="deck-badge deck-select"
-              aria-label="Выбор колоды"
-              value={deckIndex.deckId}
-              onChange={(e) => selectDeck(e.target.value)}
-            >
-              {ALL_DECKS.map((deck) => (
-                <option key={deck.meta.id} value={deck.meta.id}>
-                  {deck.meta.title} ({deck.cards.length})
-                </option>
-              ))}
-            </select>
-          </div>
+          <h1>Фактологический Скраббл</h1>
+          <select
+            className="deck-badge deck-select"
+            aria-label="Выбор колоды"
+            value={deckIndex.deckId}
+            onChange={(e) => selectDeck(e.target.value)}
+          >
+            {ALL_DECKS.map((deck) => (
+              <option key={deck.meta.id} value={deck.meta.id}>
+                {deck.meta.title} ({deck.cards.length})
+              </option>
+            ))}
+          </select>
+        </div>
 
         <div className="hud-stats">
-          <div className="stat-pill">
-            <span>Очки</span>
-            <strong>{game.score}</strong>
-          </div>
-          <div className="stat-pill">
-            <span>Жизни</span>
-            <strong aria-label={`Осталось жизней: ${game.lives}`}>
-              {'♥'.repeat(game.lives)}
-              {'♡'.repeat(Math.max(0, 3 - game.lives))}
-            </strong>
-          </div>
-          <div className="stat-pill">
-            <span>Колода</span>
-            <strong>{game.drawPile.length}</strong>
-          </div>
-          <div className="stat-pill">
-            <span>Рекорд</span>
-            <strong>{bestScore}</strong>
-          </div>
-          {progress.currentDailyStreak > 0 && (
-            <div className="stat-pill">
-              <span>Серия</span>
-              <strong>{progress.currentDailyStreak}🔥</strong>
-            </div>
+          {game.hotseat ? (
+            <>
+              {game.hotseat.players.map((player) => {
+                const isActive =
+                  !isGameOver &&
+                  game.hotseat?.activePlayerIndex === player.id;
+                return (
+                  <div
+                    key={player.id}
+                    className={`stat-pill player-pill ${isActive ? 'is-active-player' : ''}`}
+                  >
+                    <span>{player.name}</span>
+                    <strong
+                      aria-label={`${player.name}: ${player.score} очков, ${player.lives} жизней`}
+                    >
+                      {player.score} · {'♥'.repeat(player.lives)}
+                      {'♡'.repeat(Math.max(0, 3 - player.lives))}
+                    </strong>
+                  </div>
+                );
+              })}
+              <div className="stat-pill">
+                <span>Колода</span>
+                <strong>{game.drawPile.length}</strong>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="stat-pill">
+                <span>Очки</span>
+                <strong>{game.score}</strong>
+              </div>
+              <div className="stat-pill">
+                <span>Жизни</span>
+                <strong aria-label={`Осталось жизней: ${game.lives}`}>
+                  {'♥'.repeat(game.lives)}
+                  {'♡'.repeat(Math.max(0, 3 - game.lives))}
+                </strong>
+              </div>
+              <div className="stat-pill">
+                <span>Колода</span>
+                <strong>{game.drawPile.length}</strong>
+              </div>
+              <div className="stat-pill">
+                <span>Рекорд</span>
+                <strong>{bestScore}</strong>
+              </div>
+              {progress.currentDailyStreak > 0 && (
+                <div className="stat-pill">
+                  <span>Серия</span>
+                  <strong>{progress.currentDailyStreak}🔥</strong>
+                </div>
+              )}
+            </>
           )}
         </div>
 
@@ -127,6 +179,13 @@ export function App() {
             onClick={() => startNewGame('standard')}
           >
             Новая партия
+          </button>
+          <button
+            type="button"
+            className="secondary-btn"
+            onClick={() => startNewGame('hotseat')}
+          >
+            Вдвоём (Hotseat)
           </button>
           <button
             type="button"
@@ -144,7 +203,7 @@ export function App() {
               Завершить
             </button>
           )}
-                    <button
+          <button
             type="button"
             className="secondary-btn"
             onClick={() => setIsHelpOpen(true)}
@@ -172,15 +231,30 @@ export function App() {
 
       {isGameOver && (
         <div className={`gameover-banner is-${game.status.toLowerCase()}`}>
-          <h2>
-            {game.status === 'VICTORY'
-              ? 'Партия завершена!'
-              : 'Закончились жизни!'}
-          </h2>
-          <p>
-            Итоговый счёт: <strong>{game.score}</strong> · Ходов:{' '}
-            <strong>{game.turn}</strong>
-          </p>
+          {hotseatOutcome ? (
+            <>
+              <h2>{hotseatOutcome.headline}</h2>
+              <p>
+                {hotseatOutcome.p1.name}:{' '}
+                <strong>{hotseatOutcome.p1.score}</strong> ·{' '}
+                {hotseatOutcome.p2.name}:{' '}
+                <strong>{hotseatOutcome.p2.score}</strong> · Ходов:{' '}
+                <strong>{game.turn}</strong>
+              </p>
+            </>
+          ) : (
+            <>
+              <h2>
+                {game.status === 'VICTORY'
+                  ? 'Партия завершена!'
+                  : 'Закончились жизни!'}
+              </h2>
+              <p>
+                Итоговый счёт: <strong>{game.score}</strong> · Ходов:{' '}
+                <strong>{game.turn}</strong>
+              </p>
+            </>
+          )}
           <div
             style={{
               display: 'flex',
@@ -209,7 +283,7 @@ export function App() {
 
       <main className="workspace">
         <div className="play-column">
-        <BoardGrid
+          <BoardGrid
             board={game.board}
             deckIndex={deckIndex}
             availableCells={validPlacementCells}
@@ -226,18 +300,36 @@ export function App() {
             }
           />
 
-        <HandBar
-            handIds={game.hand}
-            deckIndex={deckIndex}
-            selectedCardId={selectedCardId}
-            lives={game.lives}
-            disabled={isGameOver}
-            canSwap={game.drawPile.length > 0}
-            canHint={!game.hintUsed}
-            onSelectCard={selectCard}
-            onSwapCard={swapSelectedCard}
-            onUseHint={requestHint}
-          />
+          {awaitingHandoff && game.hotseat && !isGameOver && !lastTurnPopup ? (
+            <div className="handoff-panel">
+              <p>
+                Передайте устройство:{' '}
+                <strong>
+                  {game.hotseat.players[game.hotseat.activePlayerIndex].name}
+                </strong>
+              </p>
+              <button
+                type="button"
+                className="primary-btn"
+                onClick={confirmHandoff}
+              >
+                Показать мои карты
+              </button>
+            </div>
+          ) : (
+            <HandBar
+              handIds={game.hand}
+              deckIndex={deckIndex}
+              selectedCardId={selectedCardId}
+              lives={game.lives}
+              disabled={isGameOver}
+              canSwap={game.drawPile.length > 0}
+              canHint={!game.hintUsed}
+              onSelectCard={selectCard}
+              onSwapCard={swapSelectedCard}
+              onUseHint={requestHint}
+            />
+          )}
         </div>
 
         <LinkLog entries={game.linkHistory} deckIndex={deckIndex} />
@@ -256,11 +348,12 @@ export function App() {
         onClose={() => setEncyclopediaOpen(false)}
       />
 
-<HelpModal
-  isOpen={isHelpOpen}
-  deckIndex={deckIndex}
-  onClose={() => setIsHelpOpen(false)}
-/>
+      <HelpModal
+        isOpen={isHelpOpen}
+        deckIndex={deckIndex}
+        onClose={() => setIsHelpOpen(false)}
+      />
+
       <ShareModal
         isOpen={isShareOpen}
         game={game}
